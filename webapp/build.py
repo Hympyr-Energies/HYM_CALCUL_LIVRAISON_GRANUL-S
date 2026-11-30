@@ -45,7 +45,7 @@ config = json.dumps({'SYNC_URL': sync,
                      'PORTAIL_URL': option('--portail-url', 'https://hympyr-energies.github.io/portail/'),
                      'OUTIL': 'cockpit_granules'}, ensure_ascii=False)
 
-js = '\n'.join(lire(n) for n in ['logique.js', 'core.js', 'simulateur.js', 'grille.js', 'donnees.js', 'analyse.js', 'exports.js', 'main.js'])
+js = '\n'.join(lire(n) for n in ['logique.js', 'core.js', 'simulateur.js', 'grille.js', 'donnees.js', 'analyse.js', 'exports.js', 'pdf-grille.js', 'main.js'])
 js = js.replace('</script>', '<\\/script>')
 
 html = lire('template.html')
