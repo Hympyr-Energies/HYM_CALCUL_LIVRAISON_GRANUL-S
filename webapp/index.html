@@ -2727,7 +2727,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
         font('normal', 6.8, K.graphite); doc.text(txt(l[1]), dx + 24, yy + .2);
       });
 
-      var gap = 1.2, lab = 40, y = py + ph + 7;
+      var gap = 1.2, lab = 40, y = py + ph + 5;
 
       /* ---------- 2. palettes (à gauche) et frais de livraison des palettes (à droite) ---------- */
       var marques = Object.keys(e.palettes || {});
@@ -2757,7 +2757,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       y += prodH + gap;
 
       // prix des palettes (grande cellule sur la hauteur des deux lignes de livraison)
-      var lh2 = 13.2, bloc = 2 * lh2 + gap;
+      var lh2 = 12.4, bloc = 2 * lh2 + gap;
       libelle(M, y, lab, bloc, 'La palette', 'Prix unitaire, hors livraison');
       marques.forEach(function (k, i) {
         var p = e.palettes[k], x = x0 + i * (pcw + gap);
@@ -2779,15 +2779,16 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       /* ---------- 3. vrac : les paliers consécutifs au même prix partagent une colonne de prix (ex. « 8 à 14 t »),
          le total de la commande reste affiché pour chaque quantité, sur la ligne du dessous ---------- */
       var paliers = Object.keys(e.vrac || {}).map(Number).sort(function (a, b) { return a - b; });
-      var vx0 = M + lab + gap, vcw = (W - M - vx0 - (paliers.length - 1) * gap) / Math.max(1, paliers.length);
-      var subX = function (i) { return vx0 + i * (vcw + gap); };
+      var vx0 = M + lab + gap;
       var groupes = [];
       paliers.forEach(function (t, i) {
         var p = e.vrac[t], g = groupes[groupes.length - 1];
         if (g && Number(e.vrac[g.t[0]].ttc) === Number(p.ttc) && Number(e.vrac[g.t[0]].ht) === Number(p.ht)) g.t.push(t);
         else groupes.push({ i: i, t: [t] });
       });
-      groupes.forEach(function (g) { g.x = subX(g.i); g.w = g.t.length * vcw + (g.t.length - 1) * gap; });
+      // une colonne par prix, toutes de même largeur (demande de Quentin, 30/11)
+      var gw = (W - M - vx0 - (groupes.length - 1) * gap) / Math.max(1, groupes.length);
+      groupes.forEach(function (g, k) { g.x = vx0 + k * (gw + gap); g.w = gw; });
       bandeau(vx0, y, W - M - vx0, 'VRAC', 'prix à la tonne selon la quantité livrée, à partir de 2 t');
       y += 8.5 + gap;
       var palH = 8;
@@ -2812,15 +2813,28 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
         prix(g.x, y, g.w, vh, p.ttc, p.ht, null, d, false, tv);
       });
       y += vh + gap;
-      // total de la commande, pour chaque quantité
-      var th = 12.5;
-      libelle(M, y, lab, th, 'Total de la commande', 'Prix à la tonne × quantité');
-      paliers.forEach(function (t, i) {
-        var p = e.vrac[t], x = subX(i), cx = x + vcw / 2;
-        box(x, y, vcw, th, 2.6, K.blanc, [K.filet, .25]);
-        centre(H.dec(t, 0) + ' t', cx, y + 3.6, 'semibold', 6, K.action, vcw - 2);
-        centre(euro(H.r2(t * p.ttc)), cx, y + 7.6, 'bold', 8.2, K.deep, vcw - 2.4);
-        centre('HT ' + euro(H.r2(t * p.ht)), cx, y + 10.7, 'normal', 5.8, K.gris, vcw - 2.4);
+      // total TTC de la commande pour chaque quantité, listé dans la colonne de son prix
+      var dispo = function (g) { return { c: 1, r: g.t.length }; };
+      var lh3 = 3.2, th = Math.max(12.5, 4 + Math.max.apply(null, groupes.map(function (g) { return dispo(g).r; })) * lh3);
+      libelle(M, y, lab, th, 'Total de la commande', 'TTC, prix à la tonne × quantité');
+      groupes.forEach(function (g) {
+        box(g.x, y, g.w, th, 2.6, K.blanc, [K.filet, .25]);
+        var p = e.vrac[g.t[0]];
+        if (g.t.length === 1) {
+          var cx = g.x + g.w / 2, t = g.t[0];
+          centre(H.dec(t, 0) + ' tonne' + (t > 1 ? 's' : ''), cx, y + th / 2 - 2.2, 'semibold', 6.2, K.action, g.w - 3);
+          centre(euro(H.r2(t * p.ttc)), cx, y + th / 2 + 2.6, 'bold', 9.6, K.deep, g.w - 3);
+          return;
+        }
+        var d = dispo(g), cw = (g.w - 3) / d.c, y0 = y + (th - d.r * lh3) / 2 + 2.7;
+        g.t.forEach(function (t, j) {
+          var col = Math.floor(j / d.r), row = j % d.r, x = g.x + 1.5 + col * cw, yy = y0 + row * lh3;
+          font('semibold', 6.2, K.action); doc.text(H.dec(t, 0) + ' t', x + 1.2, yy);
+          var v = euro(H.r2(t * p.ttc)), sz = 7.2; font('bold', sz, K.deep);
+          while (doc.getTextWidth(v) > cw - 8 && sz > 5) { sz -= .2; font('bold', sz, K.deep); }
+          doc.text(v, x + cw - 1.2, yy, { align: 'right' });
+          if (col > 0 && row === 0) { stroke(K.filet, .25); doc.line(x, y + 2, x, y + th - 2); }
+        });
       });
       y += th + 2;
       font('normal', 6.4, K.gris);
@@ -2832,7 +2846,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       var lpc = doc.getTextWidth('PRISE DE COMMANDE') + 17 * .45 + 4;
       font('normal', 6.4, K.gris); doc.text('Notez la quantité, le délai et les commentaires, pas le tarif.', M + lpc, y + 2.2);
       y += 3.8;
-      var rh = 7, rows = ['Palette', 'Vrac'], cols = [M + lab + gap / 2, M + 120, M + 190];
+      var rh = 6, rows = ['Palette', 'Vrac'], cols = [M + lab + gap / 2, M + 120, M + 190];
       rows.forEach(function (t, i) {
         var yy = y + i * rh;
         fill(i % 2 ? K.craie : K.blanc); doc.rect(M, yy, W - 2 * M, rh, 'F');
@@ -2844,11 +2858,11 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       cols.forEach(function (cx) { doc.line(cx, y, cx, y + rows.length * rh); });
 
       /* ---------- 5. pied de page ---------- */
-      stroke(K.filet, .3); doc.line(M, Hp - M - 4.2, W - M, Hp - M - 4.2);
-      fill(K.deep); doc.roundedRect(M, Hp - M - 2.4, 2.6, 2.6, .6, .6, 'F');
-      font('semibold', 6.6, K.deep); doc.text('Document interne et confidentiel', M + 4.2, Hp - M - .3);
-      font('normal', 6.6, K.gris); doc.text(' · réservé aux équipes ' + MARQUE + ', ne pas transmettre aux clients. Taux de TVA à confirmer par la comptabilité.', M + 4.2 + doc.getTextWidth('Document interne et confidentiel') + .4, Hp - M - .3);
-      doc.text(txt(MARQUE + ' · ' + H.CONFIG.TELEPHONE), W - M, Hp - M - .3, { align: 'right' });
+      stroke(K.filet, .3); doc.line(M, Hp - 8 - 4.2, W - M, Hp - 8 - 4.2);
+      fill(K.deep); doc.roundedRect(M, Hp - 8 - 2.4, 2.6, 2.6, .6, .6, 'F');
+      font('semibold', 6.6, K.deep); doc.text('Document interne et confidentiel', M + 4.2, Hp - 8 - .3);
+      font('normal', 6.6, K.gris); doc.text(' · réservé aux équipes ' + MARQUE + ', ne pas transmettre aux clients. Taux de TVA à confirmer par la comptabilité.', M + 4.2 + doc.getTextWidth('Document interne et confidentiel') + .4, Hp - 8 - .3);
+      doc.text(txt(MARQUE + ' · ' + H.CONFIG.TELEPHONE), W - M, Hp - 8 - .3, { align: 'right' });
       return doc;
     });
   }
