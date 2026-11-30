@@ -2665,18 +2665,19 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       }
       /* Cellule de prix : TTC mis en valeur, HT lisible dessous, ligne d'aide et variation éventuelles */
       /* Texte centré qui tient dans sa largeur : la taille baisse jusqu'à `min` (pas de débord, quel que soit le nombre de colonnes) */
+      function ajuste(t, style, taille, largeur, min) { var s = taille; font(style, s); while (doc.getTextWidth(t) > largeur && s > (min || 4.5)) { s -= .2; font(style, s); } return s; }
       function centre(t, cx, y, style, taille, couleur, largeur, min) {
         var s = taille; font(style, s, couleur);
         while (doc.getTextWidth(t) > largeur && s > (min || 4.5)) { s -= .2; font(style, s, couleur); }
         doc.text(t, cx, y, { align: 'center' });
       }
       /* Cellule de prix : TTC mis en valeur, HT lisible dessous, ligne d'aide et variation éventuelles */
-      function prix(x, y, w, h, ttc, ht, aide, delta, grand) {
+      function prix(x, y, w, h, ttc, ht, aide, delta, grand, tailles) {
         box(x, y, w, h, 2.6, teinte(K.matiere, .55));
         fill(K.accent); doc.roundedRect(x + 1.3, y + 2.2, 1.1, h - 4.4, .55, .55, 'F');   // filet Orange granulé
-        var cx = x + w / 2 + 1.2, lu = w - 5.4, top = y + (grand ? 7.6 : 6.4);   // largeur utile : à droite du filet
-        centre(euro(ttc), cx, top, 'bold', grand ? 13.6 : 10.4, K.deep, lu);
-        centre('HT ' + euro(ht), cx, top + (grand ? 4.4 : 3.7), 'bold', grand ? 7.8 : 6.6, K.graphite, lu);
+        var lu = w - 3.8, cx = x + 2.8 + lu / 2, top = y + (grand ? 7.6 : 6.4);   // largeur utile : à droite du filet
+        centre(euro(ttc), cx, top, 'bold', tailles ? tailles[0] : grand ? 13.6 : 10.4, K.deep, lu);
+        centre('HT ' + euro(ht), cx, top + (grand ? 4.4 : 3.7), 'bold', tailles ? tailles[1] : grand ? 7.8 : 6.6, K.graphite, lu);
         if (aide) centre(txt(aide), cx, top + (grand ? 8.4 : 7.2), 'normal', grand ? 6.4 : 5.8, K.gris, lu);
         if (delta !== undefined && delta !== null) variation(cx, y + h - 6, delta, lu);
       }
@@ -2775,30 +2776,53 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       doc.text('Frais de livraison facturés une seule fois par commande, quel que soit le nombre de palettes.', zx, y + 2.4);
       y += 6;
 
-      /* ---------- 3. vrac : un palier par colonne ---------- */
+      /* ---------- 3. vrac : les paliers consécutifs au même prix partagent une colonne de prix (ex. « 8 à 14 t »),
+         le total de la commande reste affiché pour chaque quantité, sur la ligne du dessous ---------- */
       var paliers = Object.keys(e.vrac || {}).map(Number).sort(function (a, b) { return a - b; });
       var vx0 = M + lab + gap, vcw = (W - M - vx0 - (paliers.length - 1) * gap) / Math.max(1, paliers.length);
+      var subX = function (i) { return vx0 + i * (vcw + gap); };
+      var groupes = [];
+      paliers.forEach(function (t, i) {
+        var p = e.vrac[t], g = groupes[groupes.length - 1];
+        if (g && Number(e.vrac[g.t[0]].ttc) === Number(p.ttc) && Number(e.vrac[g.t[0]].ht) === Number(p.ht)) g.t.push(t);
+        else groupes.push({ i: i, t: [t] });
+      });
+      groupes.forEach(function (g) { g.x = subX(g.i); g.w = g.t.length * vcw + (g.t.length - 1) * gap; });
       bandeau(vx0, y, W - M - vx0, 'VRAC', 'prix à la tonne selon la quantité livrée, à partir de 2 t');
       y += 8.5 + gap;
       var palH = 8;
       font('semibold', 6.6, K.gris); doc.text('QUANTITÉ LIVRÉE', M + 2, y + palH - 2.4, { charSpace: .35 });
-      // colonnes étroites (nombreux paliers) : « 10 t » pour tous les paliers, jamais un mélange
-      font('bold', 8.6, K.blanc);
-      var court = paliers.some(function (t) { return doc.getTextWidth(H.dec(t, 0) + ' tonnes') > vcw - 3; });
-      paliers.forEach(function (t, i) {
-        var x = vx0 + i * (vcw + gap);
-        box(x, y, vcw, palH, 2.6, K.action);
-        var lt = court ? H.dec(t, 0) + ' t' : H.dec(t, 0) + ' tonne' + (t > 1 ? 's' : '');
-        centre(lt, x + vcw / 2, y + 5.3, 'bold', 8.6, K.blanc, vcw - 3);
+      groupes.forEach(function (g) {
+        box(g.x, y, g.w, palH, 2.6, K.action);
+        var a = H.dec(g.t[0], 0), z = H.dec(g.t[g.t.length - 1], 0);
+        var lt = g.t.length === 1 ? a + ' tonne' + (g.t[0] > 1 ? 's' : '') : 'de ' + a + ' à ' + z + ' tonnes';
+        font('bold', 8.6, K.blanc); if (doc.getTextWidth(lt) > g.w - 3) lt = g.t.length === 1 ? a + ' t' : a + ' à ' + z + ' t';
+        centre(lt, g.x + g.w / 2, y + 5.3, 'bold', 8.6, K.blanc, g.w - 3);
       });
       y += palH + gap;
-      var vh = prec ? 22 : 17;
-      libelle(M, y, lab, vh, 'La tonne', 'Granulés vrac');
-      paliers.forEach(function (t, i) {
-        var p = e.vrac[t], d = prec && prec.vrac[t] !== undefined ? Number(p.ttc) - prec.vrac[t] : null;
-        prix(vx0 + i * (vcw + gap), y, vcw, vh, p.ttc, p.ht, 'total ' + euro(H.r2(t * p.ttc)), d, false);
+      // prix à la tonne : une cellule par groupe ; variation affichée si elle est la même pour tout le groupe
+      var vh = prec ? 18 : 13;
+      libelle(M, y, lab, vh, 'Prix à la tonne', 'Granulés vrac');
+      // même taille de prix pour tous les groupes : celle qui tient dans le plus étroit
+      var tv = [10.4, 6.6];
+      groupes.forEach(function (g) { var p = e.vrac[g.t[0]], lu = g.w - 3.8; tv[0] = Math.min(tv[0], ajuste(euro(p.ttc), 'bold', 10.4, lu)); tv[1] = Math.min(tv[1], ajuste('HT ' + euro(p.ht), 'bold', 6.6, lu)); });
+      groupes.forEach(function (g) {
+        var p = e.vrac[g.t[0]], ds = g.t.map(function (t) { return prec && prec.vrac[t] !== undefined ? H.r2(Number(e.vrac[t].ttc) - prec.vrac[t]) : null; });
+        var d = ds.every(function (v) { return v !== null && v === ds[0]; }) ? ds[0] : null;
+        prix(g.x, y, g.w, vh, p.ttc, p.ht, null, d, false, tv);
       });
-      y += vh + 2;
+      y += vh + gap;
+      // total de la commande, pour chaque quantité
+      var th = 12.5;
+      libelle(M, y, lab, th, 'Total de la commande', 'Prix à la tonne × quantité');
+      paliers.forEach(function (t, i) {
+        var p = e.vrac[t], x = subX(i), cx = x + vcw / 2;
+        box(x, y, vcw, th, 2.6, K.blanc, [K.filet, .25]);
+        centre(H.dec(t, 0) + ' t', cx, y + 3.6, 'semibold', 6, K.action, vcw - 2);
+        centre(euro(H.r2(t * p.ttc)), cx, y + 7.6, 'bold', 8.2, K.deep, vcw - 2.4);
+        centre('HT ' + euro(H.r2(t * p.ht)), cx, y + 10.7, 'normal', 5.8, K.gris, vcw - 2.4);
+      });
+      y += th + 2;
       font('normal', 6.4, K.gris);
       doc.text(txt('Livraison vrac offerte jusqu\'à ' + H.dec(e.franchise_km, 0) + ' km du dépôt. Au-delà : ' + euro(e.prix_km_ttc) + ' TTC (' + euro(e.prix_km_ht) + ' HT) par kilomètre supplémentaire, sur la distance routière réelle.'), M, y + 2.4);
       y += 7;
