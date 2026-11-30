@@ -233,15 +233,20 @@
       /* ---------- 3. vrac : les paliers consécutifs au même prix partagent une colonne de prix (ex. « 8 à 14 t »),
          le total de la commande reste affiché pour chaque quantité, sur la ligne du dessous ---------- */
       var paliers = Object.keys(e.vrac || {}).map(Number).sort(function (a, b) { return a - b; });
-      var vx0 = M + lab + gap, vcw = (W - M - vx0 - (paliers.length - 1) * gap) / Math.max(1, paliers.length);
-      var subX = function (i) { return vx0 + i * (vcw + gap); };
+      var vx0 = M + lab + gap;
       var groupes = [];
       paliers.forEach(function (t, i) {
         var p = e.vrac[t], g = groupes[groupes.length - 1];
         if (g && Number(e.vrac[g.t[0]].ttc) === Number(p.ttc) && Number(e.vrac[g.t[0]].ht) === Number(p.ht)) g.t.push(t);
         else groupes.push({ i: i, t: [t] });
       });
-      groupes.forEach(function (g) { g.x = subX(g.i); g.w = g.t.length * vcw + (g.t.length - 1) * gap; });
+      // largeurs : un palier seul (prix unique) pèse 2, un palier d'un groupe 1,3 : les colonnes à prix unique respirent,
+      // les totaux d'un groupe (ex. 8 à 14 t) se partagent la largeur restante (demande de Quentin, 30/11)
+      var poids = [], subW = [], subX = [];
+      groupes.forEach(function (g) { g.t.forEach(function () { poids.push(g.t.length === 1 ? 2 : 1.3); }); });
+      var unite = (W - M - vx0 - (paliers.length - 1) * gap) / Math.max(1, poids.reduce(function (a, b) { return a + b; }, 0));
+      poids.forEach(function (p, i) { subW[i] = p * unite; subX[i] = i ? subX[i - 1] + subW[i - 1] + gap : vx0; });
+      groupes.forEach(function (g) { var n = g.t.length; g.x = subX[g.i]; g.w = subX[g.i + n - 1] + subW[g.i + n - 1] - g.x; });
       bandeau(vx0, y, W - M - vx0, 'VRAC', 'prix à la tonne selon la quantité livrée, à partir de 2 t');
       y += 8.5 + gap;
       var palH = 8;
@@ -270,11 +275,11 @@
       var th = 12.5;
       libelle(M, y, lab, th, 'Total de la commande', 'Prix à la tonne × quantité');
       paliers.forEach(function (t, i) {
-        var p = e.vrac[t], x = subX(i), cx = x + vcw / 2;
-        box(x, y, vcw, th, 2.6, K.blanc, [K.filet, .25]);
-        centre(H.dec(t, 0) + ' t', cx, y + 3.6, 'semibold', 6, K.action, vcw - 2);
-        centre(euro(H.r2(t * p.ttc)), cx, y + 7.6, 'bold', 8.2, K.deep, vcw - 2.4);
-        centre('HT ' + euro(H.r2(t * p.ht)), cx, y + 10.7, 'normal', 5.8, K.gris, vcw - 2.4);
+        var p = e.vrac[t], x = subX[i], w = subW[i], cx = x + w / 2;
+        box(x, y, w, th, 2.6, K.blanc, [K.filet, .25]);
+        centre(H.dec(t, 0) + ' t', cx, y + 3.6, 'semibold', 6, K.action, w - 2);
+        centre(euro(H.r2(t * p.ttc)), cx, y + 7.6, 'bold', 8.2, K.deep, w - 2);
+        centre('HT ' + euro(H.r2(t * p.ht)), cx, y + 10.7, 'normal', 5.8, K.gris, w - 2);
       });
       y += th + 2;
       font('normal', 6.4, K.gris);
