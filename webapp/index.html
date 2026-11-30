@@ -377,7 +377,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
 <!-- Configuration : renseigner SYNC_URL avec l'adresse de la fonction Supabase « granules-state » pour activer la base commune (voir supabase/README.md). Vide : mode local. -->
 <!-- Connexion unique : session supabase-js partagée avec le portail (même version que le portail, la charte et le pilotage). -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.HYM_CONFIG = {"SYNC_URL": "https://cmvkijtlkzfwnzipgstc.supabase.co/functions/v1/granules-state", "SB_URL": "https://cmvkijtlkzfwnzipgstc.supabase.co", "SB_KEY": "sb_publishable_Q8HVlAGCLlpF5P3Gqsa_9g_fKDDD0bZ", "PORTAIL_URL": "https://hympyr-energies.github.io/portail/", "OUTIL": "cockpit_granules"};</script>
+<script>window.HYM_CONFIG = {"SYNC_URL": "", "SB_URL": "https://cmvkijtlkzfwnzipgstc.supabase.co", "SB_KEY": "sb_publishable_Q8HVlAGCLlpF5P3Gqsa_9g_fKDDD0bZ", "PORTAIL_URL": "https://hympyr-energies.github.io/portail/", "OUTIL": "cockpit_granules"}; window.HYM_LOGO_PDF = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjc4MiIgaGVpZ2h0PSI0NTciIHZpZXdCb3g9IjI0IDIyMCAyNzgyIDQ1NyIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWw6c3BhY2U9InByZXNlcnZlIiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjI7Ij48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwxLC04Mjk5LjM1MjQ2OCwtMjg0Mi45NDUzMTUpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjI1NDM3MywwLDAsMC40ODk2OTYsOTY4MS4wNjY2OTQsMzU2My42ODUzNSkiPjxyZWN0IHg9Ii01NDMxLjg0NCIgeT0iLTE0NzEuODEzIiB3aWR0aD0iMTExMzAuNzAyIiBoZWlnaHQ9IjE4MzEuNTM3IiBzdHlsZT0iZmlsbDpub25lOyIvPjxnIHRyYW5zZm9ybT0ibWF0cml4KDAuODM3MTQ2LDAsMCwwLjQzNDg1NiwtNTM3Mi4yNzcwNDgsLTEwNDguOTYwMjk5KSI+PHBhdGggZD0iTTE5MjQuNzM0LDE1OS44NTFDMjAxMy4yNjUsMTU5Ljg1MSAyMDg1LjAzNCwyMzEuNjIgMjA4NS4wMzQsMzIwLjE1MUwyMDg1LjAzNCwxOTQ2Ljg3OUMyMDg1LjAzNCwyMDM1LjQxIDIwMTMuMjY1LDIxMDcuMTc5IDE5MjQuNzM0LDIxMDcuMTc5TDI5OC4wMDYsMjEwNy4xNzlDMjA5LjQ3NSwyMTA3LjE3OSAxMzcuNzA2LDIwMzUuNDEgMTM3LjcwNiwxOTQ2Ljg3OUwxMzcuNzA2LDMyMC4xNTFDMTM3LjcwNiwyMzEuNjIgMjA5LjQ3NSwxNTkuODUxIDI5OC4wMDYsMTU5Ljg1MUwxOTI0LjczNCwxNTkuODUxWk0xMjI0LjQyMiw0NzBDMTE5MS4zMzMsNDcwIDExNjQuNDkzLDQ5NS4yMzcgMTE2NC40OTMsNTI2LjM1OUMxMTY0LjQ5Myw1NTcuNDg1IDExOTEuMzMzLDU4Mi43MTMgMTIyNC40MjIsNTgyLjcxM0MxMjU3LjUyOCw1ODIuNzEzIDEyODQuMzQ2LDU1Ny40ODUgMTI4NC4zNDYsNTI2LjM1OUMxMjg0LjM0Niw0OTUuMjM3IDEyNTcuNTI4LDQ3MCAxMjI0LjQyMiw0NzBaTTEyODEuODA5LDExMDcuMDM2QzEyODUuMTEsMTEyMS44ODkgMTI4Ni44MywxMTM2Ljk1NSAxMjg2Ljg0NywxMTUyLjE5OUMxMjg2Ljg1MiwxMTU1LjU5OSAxMjg2LjczLDExNTguOTk1IDEyODYuNTY1LDExNjIuMzgzQzEyOTcuNTYxLDExNjMuMTM5IDEzMDguNDU0LDExNjQuMDk0IDEzMTkuMjU5LDExNjUuMjQxTDE0MDAuOTg1LDEwOTEuMzMyQzEzNjIuNzAxLDEwOTkuMTcxIDEzMjMuMTE5LDExMDQuNDQzIDEyODEuODA5LDExMDcuMDM2Wk0xMTcwLjY5NCw5NDEuMzE3QzEyMDcuNjkyLDk3Mi43NzQgMTIzNi42NDIsMTAwNi40MTggMTI1Ni40MDcsMTA0MS43QzEyNjguMTU5LDk1MC4zNjIgMTI5Ny45Myw4NTcuOTgzIDEzNDAuNzMsNzgxLjUyNUMxMzQ5LjI1MSw3NjYuMzEyIDEzNTcuNjgxLDc1MS40NjggMTM2Ni41MDYsNzM3LjQ3OUMxMzcwLjc5Nyw3MzAuNjc4IDEzODguMDEyLDcwNi42NjYgMTM5Mi43NTUsNjk3Ljg4TDEwNTQuMjI0LDY5Ny44OEMxMDY0LjM2MSw3MTYuMTYgMTEzMi43NDEsODAyLjA1NSAxMTcwLjY5NCw5NDEuMzE3Wk04OTkuMzI4LDE3MDkuNjhDOTMyLjQzNSwxNzA5LjkwNiA5NTkuNDU3LDE2ODQuODYxIDk1OS42ODcsMTY1My43MzlDOTU5LjkyNiwxNjIyLjYxMyA5MzMuMjkxLDE1OTcuMjAyIDkwMC4xOTMsMTU5Ni45NzZDODkwLjIxMiwxNTk2LjkxIDg4MC43NzUsMTU5OS4xNDMgODcyLjQ4LDE2MDMuMTQ3TDg0Ny41MjEsMTYyNS43MTdDODQyLjcsMTYzMy43NjkgODM5LjkxNiwxNjQzLjAzMiA4MzkuODM4LDE2NTIuOTNDODM5LjYwOCwxNjg0LjA1MiA4NjYuMjQzLDE3MDkuNDY0IDg5OS4zMjgsMTcwOS42OFpNMTIyMC42MywxNzk3LjAzQzEyNTMuNzI0LDE3OTcuMjUxIDEyODAuNzQ1LDE3NzIuMjAxIDEyODAuOTg4LDE3NDEuMDc5QzEyODEuMjIzLDE3MDkuOTUzIDEyNTQuNTg3LDE2ODQuNTQ3IDEyMjEuNDk0LDE2ODQuMzIxQzExODguMzkyLDE2ODQuMSAxMTYxLjM3NSwxNzA5LjE1IDExNjEuMTQsMTc0MC4yNzJDMTE2MC45MDEsMTc3MS4zOTMgMTE4Ny41NCwxNzk2LjgwOSAxMjIwLjYzLDE3OTcuMDNaTTE1NDIuOTc0LDE3MTMuNTY3QzE1NzYuMDc2LDE3MTMuNzc1IDE2MDMuMDg5LDE2ODguNzI5IDE2MDMuMzI0LDE2NTcuNjEyQzE2MDMuNTY4LDE2MjYuNDg2IDE1NzYuOTIzLDE2MDEuMDcxIDE1NDMuODMsMTYwMC44NThDMTUxMC43NDEsMTYwMC42MzIgMTQ4My43MTksMTYyNS42NzggMTQ4My40ODQsMTY1Ni44MDRDMTQ4My4yNDksMTY4Ny45MjYgMTUwOS44NzYsMTcxMy4zMzIgMTU0Mi45NzQsMTcxMy41NjdaTTE0NzkuNDc5LDY5Ny44OEMxNDQ1LjU4Miw3MzguNjEzIDE0MTEuMzYzLDc5MS44NSAxMzg5Ljg5Niw4MzYuODk1QzEzNjcuMDIyLDg4NC44OCAxMzI4Ljc4Miw5ODcuMTA1IDEzMjguMDM5LDEwMzkuNzE2QzEzODcuODM4LDEwMzMuOTQgMTQ1My41OSwxMDE1LjAyMiAxNTA4LjE4Niw5OTQuMzcxTDE4MzYuMDI0LDY5Ny44OEwxNDc5LjQ3OSw2OTcuODhaTTEyMzkuOTMxLDYwOC4xODRDMTI1MC4xMzIsNjMwLjQxOSAxMjc3LjczNyw2NTQuOTE5IDEyOTkuMjc4LDY2OC4xNTZDMTMwNC40NDIsNjcxLjMzMSAxMzA5LjcyNyw2NzQuMjQxIDEzMTUuMTc4LDY3Ni44NzJMMTQ5Ni42ODgsNjc2Ljg3MkwxNDk3LjAyMiw2NzYuNDM4QzE0NzkuMjUxLDY2MS44MTUgMTQ2NC45MzYsNjQ3Ljc0NCAxNDYzLjgwNyw2MTQuNTg1QzE0NTEuNzc3LDYxOS4wMjQgMTQ0NS43MzYsNjI3LjQ2NiAxNDE4LjQyNyw2MzIuNTk1QzEzODQuMTMxLDYzOS4wNCAxMzQyLjg2NCw2MjguNzczIDEzMjAuNDQ5LDYwNy41MTRDMTI5NC4xMzUsNTgyLjU0NiAxMzA1LjQ4Myw1ODkuMTM5IDEyOTEuODIsNTcyLjI4NEMxMjg2LjI3OCw1NzcuMDA5IDEyNzkuNjM4LDU5Mi4zODggMTI1Ni4yODYsNjAyLjI5QzEyNTEuMDY2LDYwNC41MDkgMTI0NC4zMDgsNjA1LjYyNSAxMjM5LjkzMSw2MDguMTg0Wk05ODMuMDI1LDYxNC40NzRDOTgyLjMzLDYzNi43MDYgOTc3LjI1LDY0Ny42NjIgOTY0LjE3Myw2NjMuNjIyQzk2Mi4wMzYsNjY2LjIzNiA5NjEuNDk4LDY2Ni45MzYgOTU4LjgzNSw2NjkuMTAzQzk1Ny43MDEsNjcwLjAzMiA5NTYuNTU1LDY3MC43NCA5NTUuNzIxLDY3MS40NDhMOTUyLjIxNiw2NzUuMTMxTDk1My42NTgsNjc2Ljg3M0wxMTMxLjUwNyw2NzYuODczQzExMzcuMDc5LDY3NC4yNDEgMTE0Mi40NzcsNjcxLjM0OSAxMTQ3LjczMiw2NjguMjM1QzExNjUuNDQzLDY1Ny43MDMgMTE5OC45MDUsNjI4LjA3MSAxMjA2Ljc3LDYwOC4xODVDMTIwMi41ODgsNjA1LjU5NyAxMTk1LjcwNCw2MDQuNDggMTE5MC41NjIsNjAyLjI5NkMxMTY3LjEzNiw1OTIuMzY4IDExNjEuMTY0LDU3Ny42MjggMTE1NS4wMzYsNTcyLjI3M0MxMTQwLjI1Nyw1ODkuOTE0IDExNTMuOTUsNTgwLjkzNyAxMTI2Ljk5OCw2MDYuNzU2QzExMTcuNTA0LDYxNS44NDYgMTEwMi4yOTUsNjI0LjMxNSAxMDg2LjY3Myw2MjkuMjE0QzEwNjkuMTQ5LDYzNC43MDggMTA0OS4wNDEsNjM2LjM0NSAxMDI5LjcyNCw2MzIuODYyQzEwMDEuMjIxLDYyNy43MTYgOTk3LjUyNiw2MjAuMjI3IDk4My4wMjUsNjE0LjQ3NFpNMTA1Ni45LDE0NDAuNTk3QzEwNDMuMjY3LDE0NjguMzkyIDEwMjYuOTI1LDE0OTMuNzMgMTAxMS4zNjQsMTUxNy45MTZDMTAwMi44MTMsMTUzMS4xODggOTkyLjU1NSwxNTQ0LjYzOCA5ODIuOTc4LDE1NTYuODMzTDk1Mi4yOTEsMTU5My45NTdDOTUyLjQ4MiwxNTk0LjI0OCA5NTIuODMsMTU5NC4zMDkgOTUyLjkzNCwxNTk0Ljc2TDk1NC4yOCwxNTk2LjI4Qzk2MS4yMTEsMTYwMi44NjggOTY2Ljc3OSwxNjA1Ljc5NSA5NzMuNzkzLDE2MTguNzMzQzk4MC42MjQsMTYzMS4zNjIgOTgyLjc5MiwxNjQwLjU4NyA5ODIuOTg3LDE2NTYuMTI2Qzk5OC4zMjYsMTY0OC42MDQgMTAwNi40NTYsMTY0MS40NDIgMTAyNy44MiwxNjM3LjExN0MxMDQ3LjgzMiwxNjMzLjA2MSAxMDY2LjYwMywxNjMzLjc5NSAxMDg1Ljk5LDE2MzkuMjIzQzExMTUuMzQsMTY0Ny40MzYgMTEzOC40MzYsMTY2Ni4yODQgMTE1Mi45MjQsMTY5MC40NDRDMTE1My40NDksMTY5MS4zMjEgMTE1My44MjMsMTY5Mi4wMiAxMTU0LjUsMTY5Mi45NUMxMTU2Ljk2MiwxNjk2LjMyOSAxMTU0LjkzNCwxNjkzLjg0IDExNTYuNDM3LDE2OTUuMTkxQzExNjUuNzM1LDE2ODUuNjE5IDExNjUuNjkyLDE2ODIuMjAxIDExNzcuNDg3LDE2NzQuMTMyQzExODUuODg2LDE2NjguMzkxIDExOTYuNDgzLDE2NjMuNDA1IDEyMDguODI2LDE2NjEuNTg5QzEyMDIuMDM4LDE2NDEuMjgxIDExNjkuOSwxNjEzLjA5MSAxMTQ5LjI3MSwxNjAwLjY4M0MxMTIxLjE1LDE1ODMuNzU4IDEwOTMuNDcyLDE1NzUuNDI5IDEwNTMuMjIyLDE1NzMuNzEzQzEwNTMuOTMsMTU3MC4zNzggMTA3Ni4zMjIsMTUzNy44NDkgMTA4MC4zMzUsMTUzMS41NTFDMTEwOC42NjksMTQ4Ny4xNzkgMTEzMC42MTQsMTQ0Mi4xMiAxMTQ5LjczMSwxMzkyLjA3NkMxMTUxLjc0MiwxMzg2LjgxNyAxMTUzLjY5NiwxMzgxLjQ3NSAxMTU1LjU5OCwxMzc2LjA1OUMxMTI2Ljc5MSwxMzk4Ljg1NSAxMDkzLjc1LDE0MjAuNDUgMTA1Ni45LDE0NDAuNTk3Wk0xNjkwLjU4MSwxMjk0LjkzNEMxNjg0LjE3OSwxMjkzLjIyOCAxNjU0Ljk5MywxMjc0LjEzNiAxNjQ1LjY5OSwxMjY5LjA1MUMxNTUzLjQ4NSwxMjE4LjU2OCAxNDU3LjE3OSwxMTg0LjYxNSAxMzUyLjExLDExNjkuMzY3TDEyNjMuNTcsMTI0OS40NDdDMTI2Mi41MTksMTI1MS42MSAxMjYxLjQ5LDEyNTMuNzY4IDEyNjAuMzc4LDEyNTUuOTA5QzEyOTIuMDksMTQ0Ni43NTcgMTM5MS45MTgsMTU2My43NzggMTM5My43NTUsMTU3My43MzdDMTM0NC43ODQsMTU3Ni4yMzQgMTI5NC43MTMsMTU5Ni42MiAxMjY2LjY1NCwxNjI4LjAwN0MxMjU5LjQ0OSwxNjM2LjA2OCAxMjQ2LjU1NSwxNjUwLjUyMSAxMjQxLjQzNCwxNjYyLjI0M0MxMjU4LjMyNCwxNjY1LjUxOCAxMjcyLjg5OSwxNjc0Ljc3MiAxMjgzLjA3LDE2ODYuMjAzTDEyOTMuNzIzLDE2OTkuMzkzQzEzMTAuNzkxLDE2NTYuMzggMTM2NS4yMjYsMTYyNy41NiAxNDE3LjM5NCwxNjM2LjA2OEMxNDM5LjIzLDE2MzkuNjM0IDE0NDcuNjM4LDE2NDUuMDggMTQ2My43NjQsMTY1NC41MjFDMTQ2NS4zMzIsMTYyMC45MjggMTQ3OC44MTIsMTYwNy42MTcgMTQ5Ni45OTIsMTU5Mi42NDJMMTQ2Ny4zODYsMTU1Ni4xODdDMTQzNS41NTIsMTUxNC4zMzQgMTQxNS40MDUsMTQ4My4zMjUgMTM5MC43NTksMTQzNC4wMDZDMTM2My4xNzIsMTM3OC43OTggMTMzNi41NSwxMzAxLjM5OCAxMzI4LjIyNSwxMjMzLjA1N0MxMzg4LjAzMiwxMjM3LjA0OCAxNDk0LjA0LDEyNjkuMzEyIDE1NDEsMTI5MS4zOTZDMTYwMC4wODIsMTMxOS4xNzQgMTY0MC40OTgsMTM0MC4xNDIgMTY5MC44MiwxMzc3LjUzQzE2OTUuMDExLDEzODAuNjQ4IDE3MDYuNzQ2LDEzOTAuMDQ2IDE3MTAuNTQxLDEzOTEuNzE4QzE3MjguOTYsMTM3My40NTYgMTc0MS43NzEsMTM2MS4zIDE3NzYuNTQ2LDEzNjAuNjQ4QzE3NjguMzE2LDEzNDUuODgyIDE3NjEuNTE5LDEzMzcuODIxIDE3NTcuMTk4LDEzMTcuNjE4QzE3NTMuMzgxLDEyOTkuNzY4IDE3NTUuMzE3LDEyNzkuODI1IDE3NjAuOTcyLDEyNjMuMzU3QzE3NzYuNzUsMTIxNy40MTMgMTgxMi44OTIsMTIwNi4wMTcgMTgyMS41NzgsMTE5OC44NTlDMTgxNi41NTgsMTE5My42NDcgMTgwMC43OTMsMTE4OC4wMSAxNzg5LjgxOCwxMTY2LjM1NkMxNzg3LjQxNiwxMTYxLjYxMyAxNzg2LjA0NCwxMTU0LjMgMTc4My4xMTcsMTE1MC4yMTNDMTc2Mi43MDksMTE1Ny41NjEgMTczMS4wNzksMTE4OC4xNTMgMTcxOS4zMTksMTIwNS43NjRDMTcwMi4zMjUsMTIzMS4yMDkgMTY5Mi4zMTIsMTI1OC4zNzkgMTY5MC41ODEsMTI5NC45MzRaTTE0NTEuNzY5LDEwNzkuMjRDMTUyNy4wMDcsMTA1OC43NTQgMTU5Ny42OTIsMTAyNy45MzMgMTY2Ny4zMzYsOTg3LjU3NEMxNjcyLjU2OSw5ODQuNTUxIDE2ODUuMjE2LDk3NS4yMTQgMTY5MC41NjcsOTc0LjI0MUMxNjkzLjExNiwxMDI1Ljk1NyAxNzEyLjIyNSwxMDYyLjQ0NyAxNzQ3LjU1NiwxMDk0LjUxNUMxNzU2LjE3MiwxMTAyLjMzMiAxNzcwLjIzNSwxMTE0LjIzMiAxNzgzLjExNiwxMTE4Ljg0NEMxNzkyLjkyNywxMTA0Ljk2NCAxNzgzLjM1MSwxMDk3LjY5NCAxODE4LjE1NSwxMDcyLjkzTDE4MjEuMzM4LDEwNzAuMjI0QzE4MDYuMzk0LDEwNTkuMTEgMTgwOS45OTgsMTA2Ny4yMzIgMTc4NC41NDQsMTA0My45NjJDMTc3Ni4yODQsMTAzNi40MDUgMTc2NS43MDksMTAxOS41MTUgMTc2MC45NywxMDA1LjczMUMxNzU1LjQyNCw5ODkuNjA2IDE3NTMuNTQ4LDk3MC4wMzIgMTc1Ni45NjYsOTUyLjU3N0MxNzYxLjE1Nyw5MzEuMTIzIDE3NjguMjcxLDkyMy45MzkgMTc3Ni41NTMsOTA4LjQyMkMxNzU0LjkyNSw5MDguMDM1IDE3MzEuMzc3LDkwMC4wMTggMTcxOC4yODgsODg1Ljc2OUMxNzE3LjIzNyw4ODQuNjIyIDE3MTYuNjIsODgzLjY4IDE3MTUuODA4LDg4Mi44MDdDMTcxNS41MzksODgyLjUxMiAxNzE0LjcxNCw4ODEuNjQzIDE3MTQuNDIzLDg4MS4zODdDMTcxMi40OTUsODc5LjU5OCAxNzE0LjE4OCw4ODAuNzYyIDE3MTEuOTM5LDg3OS40NjNMMTY3My4xMzUsOTA3LjczNkMxNjQxLjg1Myw5MjguNjA4IDE2MTMuMDE1LDk0Ni42MDYgMTU4MC4xNjEsOTYzLjEwOUwxNDUxLjc2OSwxMDc5LjI0Wk0yOTQuODk1LDY5Ny41NDFMMjk0Ljg5NSw2OTcuNzQ2QzYxNC44NTUsNzAxLjQ2OCA4OTcuOTk1LDc3MC45NTkgMTA3OS4wMzIsODc3LjA2N0MxMDYwLjIyMyw4MzIuNDkxIDEwMzYuOTQ5LDc5MC4xMzQgMTAxMS4yOTksNzUxLjI0N0MxMDAyLjI0NCw3MzcuNTE5IDk5Mi44MzcsNzI1LjIxOSA5ODIuOTE4LDcxMi4zMTJMOTcwLjk5Miw2OTcuODhMMjk0Ljg5NSw2OTcuNTQxWk0xODM3LjkzMyw4MzAuOTUzQzE4MzguMDQsODAyLjk1NCAxODE2LjQxOCw3NzkuNjU0IDE3ODcuOTY3LDc3NS4xNzJMMTcxOC41NzUsODM3LjkzN0MxNzIyLjMyMyw4NjUuNTg4IDE3NDcuMzY0LDg4Ny4wMDggMTc3Ny44MDQsODg3LjExMkMxODEwLjg5Myw4ODcuMjE2IDE4MzcuODE5LDg2Mi4wNzUgMTgzNy45MzMsODMwLjk1M1pNOTAyLjcyNSw1NTUuNjM1Qzg2OS42MzYsNTU1LjYzNSA4NDIuNzk2LDU4MC44NzIgODQyLjc5Niw2MTEuOTk0Qzg0Mi43OTYsNjQzLjExNSA4NjkuNjM2LDY2OC4zNDggOTAyLjcyNSw2NjguMzQ4QzkzNS44MTQsNjY4LjM0OCA5NjIuNjQ5LDY0My4xMTYgOTYyLjY0OSw2MTEuOTk0Qzk2Mi42NDksNTgwLjg3MiA5MzUuODE0LDU1NS42MzUgOTAyLjcyNSw1NTUuNjM1Wk0xOTI3Ljg0NSwxMTMzLjgwMkMxOTI3Ljk1NywxMTAyLjY3NSAxOTAxLjIzMSwxMDc3LjM0NyAxODY4LjEzMywxMDc3LjI0M0MxODM1LjAzNSwxMDc3LjEzNCAxODA4LjExOCwxMTAyLjI3MSAxODA3Ljk5NiwxMTMzLjM5M0MxODA3Ljg4NCwxMTY0LjUyNCAxODM0LjYxNSwxMTg5LjgzOSAxODY3LjcwOCwxMTg5Ljk1MkMxOTAwLjgwNiwxMTkwLjA3IDE5MjcuNzI4LDExNjQuOTI0IDE5MjcuODQ1LDExMzMuODAyWk0xODM2LjExNywxNDM2LjI3N0MxODM2LjIzOCwxNDA1LjE0MiAxODA5LjUsMTM3OS44MjcgMTc3Ni40MTUsMTM3OS43MThDMTc0My4zMTcsMTM3OS42MDUgMTcxNi4zOSwxNDA0Ljc1MSAxNzE2LjI3MywxNDM1Ljg3M0MxNzE2LjE0NywxNDY3IDE3NDIuODg3LDE0OTIuMzE5IDE3NzUuOTg5LDE0OTIuNDMyQzE4MDkuMDc4LDE0OTIuNTQgMTgzNi4wMDQsMTQ2Ny4zOTkgMTgzNi4xMTcsMTQzNi4yNzdaTTE1NDYuMzcxLDU1NS4xODNDMTUxMy4yODcsNTU1LjE4MyAxNDg2LjQ0Nyw1ODAuNDAzIDE0ODYuNDQ3LDYxMS41MjlDMTQ4Ni40NDcsNjQyLjY1MSAxNTEzLjI4Niw2NjcuODg4IDE1NDYuMzcxLDY2Ny44ODhDMTU3OS40NzcsNjY3Ljg4OCAxNjA2LjMwOCw2NDIuNjUxIDE2MDYuMzA4LDYxMS41MjlDMTYwNi4zMDgsNTgwLjQwMyAxNTc5LjQ3Nyw1NTUuMTgzIDE1NDYuMzcxLDU1NS4xODNaIiBzdHlsZT0iZmlsbDojQ0I3QTI4OyIvPjwvZz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjUxMjk5MiwwLDAsMC43ODU5MjYsLTY5MzYuMzE0MjQ5LC0xMjg4LjcwOTEyMykiPjxwYXRoIGQ9Ik04MDkzLjI1Myw4NTAuMzI4QzgwNDMuNTgxLDgxMS4yODUgODAxNi41ODIsNzkxLjM0OSA3OTkxLjczNSw3NzcuMjM0QzgxMTAuNTI0LDc1OC45NTggODE4MC43MTcsNjg3LjUyNSA4MTgwLjcxNyw2MDEuMTU3QzgxODAuNzE3LDQ0Mi41MTUgNzk3My4zODcsNDAyLjY1MyA3ODA5LjI2Miw0MDIuNjUzTDczNDQuOTA5LDQwMi42NTNMNzE4MC44NDUsNTQ3LjE2TDc4MjcuNjA5LDU0Ny4xNkM3OTA0LjI3LDU0Ny4xNiA3OTUwLjcyNCw1NjguNzY3IDc5NTAuNzI0LDYxMS45NDFDNzk1MC43MjQsNjUwLjE2NCA3ODk2LjcyNiw2NzQuMjUyIDc4MjcuNjA5LDY3NC4yNTJMNzE5OS4xMzEsNjc0LjI1Mkw3MTk5LjEzMSw5NTguMzA0TDc0MjIuNjU2LDk1OC4zMDRMNzQyMi42NTYsODExLjI4Nkw3NzY2LjA1Nyw4MTEuMjg2TDc5MjYuOTY0LDk1OC4zMDRMODIyNi4wNjQsOTU4LjMwNEw4MDkzLjI1Myw4NTAuMzI5TDgwOTMuMjUzLDg1MC4zMjhaTTcwMDQuMTc0LDQwMi42NTJMNjg0MC4wMjgsNTU2LjI5MkM2Nzg4LjIwMyw2MDQuNDY4IDY3NjMuMzY3LDYyOC41NjYgNjc0OS4zMjQsNjQ0LjMzMUM2NzM0LjIwNSw2MjcuNzI2IDY2NzMuNzM5LDU3Ny4wNTkgNjY1MS4wNTYsNTU3LjEzM0w2NDc4LjI2OSw0MDIuNjUzTDYxOTEuMDM5LDQwMi42NTNMNjYzMS42MjEsNzczLjkxNEw2NjMxLjYyMSw5NTguMzA0TDY4NTYuMjIyLDk1OC4zMDRMNjg1Ni4yMjIsNzc0Ljc0NEw3Mjg0LjkzNSw0MDIuNjUzTDcwMDQuMTczLDQwMi42NTNMNzAwNC4xNzQsNDAyLjY1MlpNNjI5OS4zOTQsNjExLjEwOUM2Mjk5LjM5NCw0ODcuMzQ5IDYxNjguNzM1LDQwMi42NTIgNTk0NS4xOSw0MDIuNjUyTDU0OTEuNjUxLDQwMi42NTJMNTM0My43MTEsNTQ3LjE1OUw1OTY1LjcxMSw1NDcuMTU5QzYwMzQuODA3LDU0Ny4xNTkgNjA3NC43NzMsNTcxLjI1NyA2MDc0Ljc3Myw2MTAuMjlDNjA3NC43NzMsNjQ4LjQ5MiA2MDM0LjgwOCw2NzQuMjUxIDU5NjUuNzExLDY3NC4yNTFMNTM0My43MTEsNjc0LjI1MUw1MzQzLjcxMSw3NzkuOTcxTDU0MDguOTQzLDk1OC4zMDNMNTU2Ni4xOCw5NTguMzAzTDU1NjYuMTgsODE2LjI2N0w1OTQ0LjExMyw4MTYuMjY3QzYxNjguNzM1LDgxNi4yNjcgNjI5OS4zOTQsNzM0LjA1MSA2Mjk5LjM5NCw2MTEuMTFMNjI5OS4zOTQsNjExLjEwOVpNNDQ2MC45OTgsNDUyLjQ3OEM0NDM1LjA3NSw0MTUuOTI2IDQzOTYuMTk3LDM5My40OTkgNDMzOC45NiwzOTMuNDk5QzQyODIuNzk5LDM5My40OTkgNDIzMi4wNTEsNDE4LjQxNyA0MjEyLjYyNyw0NjkuOTI0TDQwMjUuODA4LDk1OC4zMDNMNDI0NS4wMTgsOTU4LjMwM0w0MzEzLjAzOCw3NjQuNzhDNDMzNC42NDUsNzAyLjQ4IDQzNTAuODQxLDY1NS45ODUgNDM2MS42NDQsNjExLjk0QzQzODQuMzI4LDY0OS4zMzMgNDQxMC4yMyw2ODguMzY1IDQ0NjMuMTUxLDc2NC43OEw0NTYwLjM0Myw5MDUuMTQ2QzQ1OTguMTI1LDk1OS45NjQgNDYzNC44MzEsOTY3LjQzNiA0Njg4LjgyOSw5NjcuNDM2QzQ3NDIuODM3LDk2Ny40MzYgNDc3OS41MzMsOTU5Ljk2NCA0ODE3LjMzNSw5MDUuMTQ2TDQ5MTQuNTI3LDc2NS42MTFDNDk2NC4xOTksNjkzLjM0NyA0OTkxLjE4OCw2NTAuOTg0IDUwMTQuOTU4LDYxMS45NDFDNTAyNi44MTcsNjU2LjgwNiA1MDQxLjkzNiw3MDEuNjYxIDUwNjQuNjIsNzY0Ljc4MUw1MTMyLjY2MSw5NTguMzA0TDUzNTUuMSw5NTguMzA0TDUxNzIuNjA2LDQ2OS45MjVDNTE1My4xNzIsNDE4LjQxOCA1MTAzLjQ5OSwzOTMuNSA1MDQ3LjM0OSwzOTMuNUM0OTg5LjAzNiwzOTMuNSA0OTUwLjE1Nyw0MTYuNzY4IDQ5MjQuMjM0LDQ1Mi40NzlMNDgwOC42ODQsNjEwLjI5QzQ3NDQuOTc5LDY5NS44MzggNDcxNi45MTQsNzM2LjU0MSA0NjkzLjE2NSw3NzUuNTg0QzQ2NjguMzE5LDczNi41NDEgNDY0MC4yNDMsNjk1LjAwOCA0NTc2LjUxOCw2MDkuNDQ5TDQ0NjAuOTk5LDQ1Mi40NzhMNDQ2MC45OTgsNDUyLjQ3OFpNMzkzMi42MzMsNDAyLjY1MkwzNzY4LjQ3Nyw1NTYuMjkyQzM3MTYuNjYyLDYwNC40NjggMzY5MS44MTYsNjI4LjU2NiAzNjc3Ljc3Myw2NDQuMzMxQzM2NjIuNjY0LDYyNy43MjYgMzYwMi4xODgsNTc3LjA1OSAzNTc5LjUwNSw1NTcuMTMzTDM0MDYuNzM5LDQwMi42NTNMMzExOS40OTksNDAyLjY1M0wzNTYwLjA3MSw3NzMuOTE0TDM1NjAuMDcxLDk1OC4zMDRMMzc4NC42OTMsOTU4LjMwNEwzNzg0LjY5Myw3NzQuNzQ0TDQyMTMuMzk1LDQwMi42NTNMMzkzMi42MzMsNDAyLjY1M0wzOTMyLjYzMyw0MDIuNjUyWk0zMjEwLjg2OCw1NDIuODAyTDMwNTEuMTMsNDA0Ljg0NUwyOTg4LjQyLDQwMi42NTFMMjk4OC40Miw2MTkuMDkzTDI1NTguNjMxLDYxOS4wOTNMMjU1OC42MzEsNDAyLjY1MUwyMzM0LjAzLDQwMi42NTFMMjMzNC4wMyw5NTguMzAyTDI1NTguNjMxLDk1OC4zMDJMMjU1OC42MzEsNzYzLjYyMUwyOTg4LjQyLDc2My42MjFMMjk4OC40Miw5NTguMzAyTDMyMTAuODY5LDk1OC4zMDJMMzIxMC44NjksNTQyLjgwMkwzMjEwLjg2OCw1NDIuODAyWiIgc3R5bGU9ImZpbGw6IzNEMjQwODtmaWxsLXJ1bGU6bm9uemVybzsiLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMjQuMjYwMjk0LDAsMCwxNi45NzA5MDgsLTc3ODcyLjAyODI4NywtMzMyMzYuMjYzMjM4KSI+PHBhdGggZD0iTTMwOTguMzY5LDE5MzMuNzExTDMwOTQuMzczLDE5MzguMTQ0TDMwODAuNzEsMTkzOC4xNzdDMzA3NS40NzcsMTkzOC42MTEgMzA3NC41NzgsMTk0NC45MjUgMzA4MC42ODcsMTk0Ni4wMjJMMzA5Mi4wMTcsMTk0Ni4xMDhMMzA5Mi4wMTcsMTk0My41MTVMMzA4MS42NjEsMTk0My42NDRMMzA4MS42NjEsMTk0MC4wNTVMMzA5OC45LDE5NDAuMDU1TDMwOTguOSwxOTUwLjQ1OEwzMDgwLjc4MSwxOTUwLjQ1OEMzMDc3Ljc5LDE5NTAuNDU4IDMwNzQuOTIyLDE5NDkuNTc2IDMwNzIuODA3LDE5NDguMDA1QzMwNzAuNjkzLDE5NDYuNDM1IDMwNjkuNTA1LDE5NDQuMzA1IDMwNjkuNTA1LDE5NDIuMDg1TDMwNjkuNTA1LDE5NDIuMDg0QzMwNjkuNTA1LDE5MzkuODY0IDMwNzAuNjkzLDE5MzcuNzM0IDMwNzIuODA3LDE5MzYuMTY0QzMwNzQuOTIyLDE5MzQuNTkzIDMwNzcuNzksMTkzMy43MTEgMzA4MC43ODEsMTkzMy43MTFMMzA5OC4zNjksMTkzMy43MTFaIiBzdHlsZT0iZmlsbDojQ0I3QTI4OyIvPjwvZz48ZyB0cmFuc2Zvcm09Im1hdHJpeCg3LjgwNzg5MSwwLDAsNC4wNTU4MTksLTMzMjQuODgyNTY3LC0xMzY1LjY3NDEwNSkiPjxwYXRoIGQ9Ik0xOTQuMTEyLDI4NC43MDJMMTYxLjM1NywyODQuNzAyTDE2MS4zNTcsMzAzLjM4N0wxNDAuMDgsMzAzLjM4N0wxNDAuMDgsMjY2LjU2NEwyMDUuMDM2LDI2Ni41NjRDMjA2LjkzMywyNjYuNTY0IDIwOC43NTMsMjY1LjgxIDIxMC4wOTUsMjY0LjQ2OEMyMTEuNDM2LDI2My4xMjcgMjEyLjE5LDI2MS4zMDcgMjEyLjE5LDI1OS40MUwyMTIuMTksMjU5LjQwN0MyMTIuMTksMjU3LjUxIDIxMS40MzYsMjU1LjY5IDIxMC4wOTUsMjU0LjM0OUMyMDguNzUzLDI1My4wMDcgMjA2LjkzMywyNTIuMjUzIDIwNS4wMzYsMjUyLjI1M0wxMzkuMDc2LDI1Mi4yNTNMMTUzLjgyLDIzMy4zMTJMMjA4LjIzOSwyMzMuMzEyQzIyMi40MjksMjMzLjMxMiAyMzMuOTMzLDI0NC44MTYgMjMzLjkzMywyNTkuMDA2TDIzMy45MzMsMjU5LjAwOEMyMzMuOTMzLDI2OS41MjYgMjI4LjI2OCwyNzcuNjI2IDIxNi42NSwyODAuNjI5TDIzOS4xODcsMzAzLjM4N0wyMTAuNTksMzAzLjM4N0wxOTQuMTEyLDI4NC43MDJaIiBzdHlsZT0iZmlsbDojQ0I3QTI4OyIvPjwvZz48ZyB0cmFuc2Zvcm09Im1hdHJpeCg3LjgyNjI0LDAsMCw0LjA2NTM1LC0zMDYxLjA3NjMwNCwtMTM2OC41OTUwOTQpIj48cGF0aCBkPSJNMzE1LjI4MSwyMzMuMzEyQzMyMS42NjUsMjMzLjMxMiAzMjcuNTk2LDIzNi42MDcgMzMwLjk2OSwyNDIuMDI3QzM0Mi42NTQsMjYwLjgwMiAzNjkuMTU3LDMwMy4zODcgMzY5LjE1NywzMDMuMzg3TDM0My40MTIsMzAzLjM4N0wzMTUuMzE4LDI1Ny43MjlMMjg4LjUyMiwzMDMuMzg3TDI2Mi43NzcsMzAzLjM4N0MyNjIuNzc3LDMwMy4zODcgMjg3Ljk0OSwyNjEuMjM2IDI5OS4yNDgsMjQyLjMxNkMzMDIuNTgzLDIzNi43MzIgMzA4LjYwOSwyMzMuMzEyIDMxNS4xMTMsMjMzLjMxMkMzMTUuMTY5LDIzMy4zMTIgMzE1LjIyNSwyMzMuMzEyIDMxNS4yODEsMjMzLjMxMloiIHN0eWxlPSJmaWxsOiNDQjdBMjg7Ii8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDcuODI2MjQsMCwwLDQuMDY1MzUsLTI4NzAuNzMzMjcsLTEzNjguNTk1MDk0KSI+PHBhdGggZD0iTTQyMi44NDUsMjY0LjUzTDQyMi43OSwzMDMuMzg3TDQwMi42OTUsMzAzLjM4N0w0MDIuNjk1LDIzMy4zMTJMNDE2LjYxOSwyMzMuMzEyTDQxNi42NjIsMjMzLjUwM0w0NjUuMjIxLDI3My45NTNMNDY1LjIyMiwyNzMuOTZMNDY1LjI4MSwyMzMuMzEyTDQ4NS4zNzUsMjMzLjMxMkw0ODUuMzc1LDMwMy4zODdMNDY5LjA4NCwzMDMuMzg3TDQyMi44NDUsMjY0LjUzWiIgc3R5bGU9ImZpbGw6I0NCN0EyODsiLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMzIuNjcwODM0LDAsMCwxNi45NzA5MDgsLTEyNDQ3LjE2NTgzNCwtMjAwMS4wODEwODUpIj48cGF0aCBkPSJNNDI2LjQ5NywxMDkuOTQ1QzQyNC43MDQsMTA5Ljk0NSA0MjMuMjQ5LDEwOC40OTEgNDIzLjI0OSwxMDYuNjk3TDQyMy4yNDksOTMuMTk4TDQyNy45OTEsOTMuMTk4TDQyNy45OTEsMTA0LjE3OEM0MjcuOTkxLDEwNC41OTIgNDI4LjE1NSwxMDQuOTg5IDQyOC40NDgsMTA1LjI4MkM0MjguNzQxLDEwNS41NzUgNDI5LjEzOCwxMDUuNzM5IDQyOS41NTIsMTA1LjczOUw0MzYuNjg2LDEwNS43MzlDNDM3LjEsMTA1LjczOSA0MzcuNDk3LDEwNS41NzUgNDM3Ljc5LDEwNS4yODJDNDM4LjA4MiwxMDQuOTg5IDQzOC4yNDcsMTA0LjU5MiA0MzguMjQ3LDEwNC4xNzhMNDM4LjI0Nyw5My4xOThMNDQzLjA1NSw5My4xOThMNDQzLjA1NSwxMDYuNjk3QzQ0My4wNTUsMTA4LjQ5MSA0NDEuNjAxLDEwOS45NDUgNDM5LjgwOCwxMDkuOTQ1TDQyNi40OTcsMTA5Ljk0NVoiIHN0eWxlPSJmaWxsOiNDQjdBMjg7Ii8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDMyLjY3MDgzNCwwLDAsMTYuOTcwOTA4LC0xMTY4NS4xMTg0NCwtMjAwMS4wODEwODUpIj48cGF0aCBkPSJNNDMzLjU5LDEwOS45NDVMNDMzLjU5LDkzLjE5OEw0MzguMzA1LDkzLjE5OEw0MzguMzA1LDEwNS44MzNMNDUyLjM2NSwxMDUuODMzTDQ1Ni45NDYsMTA5Ljk0NUw0MzMuNTksMTA5Ljk0NVoiIHN0eWxlPSJmaWxsOiNDQjdBMjg7Ii8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDE4LjEyODk5NiwwLDAsOS40MTcxMzEsLTQ4OTUuMzkyMjg0LC0xMjk3LjM4NDE5NSkiPjxwYXRoIGQ9Ik00NzMuOTMxLDEyMy40MDlMNDczLjkzMSw5My4xNThMNTA4LjI1LDkzLjE1OEw1MDIuMjU1LDEwMC44NTNMNDgxLjYyNiwxMDAuODUzTDQ4MS42MjYsMTA0LjQzNkw1MDguMjUsMTA0LjQzNkw1MDIuMjU1LDExMi4xMzFMNDgxLjYyNiwxMTIuMTMxTDQ4MS42MjYsMTE1LjcxNEw1MDguMjUsMTE1LjcxNEw1MDIuMjU1LDEyMy40MDlMNDczLjkzMSwxMjMuNDA5WiIgc3R5bGU9ImZpbGw6I0NCN0EyODsiLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoNy43NjUyODcsMCwwLDQuMTg3OTUyLDY5OS4yNzg3MTgsLTEzOTcuMTk5NDMzKSI+PHBhdGggZD0iTTU2OC4wODYsMjYwLjc5Mkw1OTguNTQ3LDI2MC40NTFDNjA0LjU2MywyNjAuMzgzIDYxMC4zNTYsMjYyLjYzOCA2MTQuNjM0LDI2Ni43MTFDNjE4LjkxMywyNzAuNzg0IDYyMS4zMjEsMjc2LjMzNyA2MjEuMzIxLDI4Mi4xMzJMNjIxLjMyMSwyODIuMTQ5QzYyMS4zMjEsMjkyLjc2OSA2MTIuNDIsMzAxLjM5OCA2MDEuMzkzLDMwMS40NjhMNTI0LjQxMywzMDEuOTUyTDUzOC4zODYsMjg0LjIxOEw1OTQuNjksMjg0LjIxOEM1OTYuMDMxLDI4NC4yMTggNTk3LjMxOCwyODMuNzA0IDU5OC4yNjYsMjgyLjc5MUM1OTkuMjE1LDI4MS44NzcgNTk5Ljc0OCwyODAuNjM4IDU5OS43NDgsMjc5LjM0Nkw1OTkuNzQ4LDI3OS4zNDNDNTk5Ljc0OCwyNzguMDUxIDU5OS4yMTUsMjc2LjgxMiA1OTguMjY2LDI3NS44OTlDNTk3LjMxOCwyNzQuOTg1IDU5Ni4wMzEsMjc0LjQ3MiA1OTQuNjksMjc0LjQ3Mkw1NjYuOTIxLDI3NC40NzJMNTY2LjkyMSwyNzQuNDU5TDU0OC4yNjYsMjc0LjQ1OUM1NDIuNjAxLDI3NC40NTkgNTM3LjE2OSwyNzIuMjkxIDUzMy4xNjMsMjY4LjQzM0M1MjkuMTU4LDI2NC41NzUgNTI2LjkwNywyNTkuMzQzIDUyNi45MDcsMjUzLjg4N0w1MjYuOTA3LDI1My44ODRDNTI2LjkwNywyNDguNDI4IDUyOS4xNTgsMjQzLjE5NSA1MzMuMTYzLDIzOS4zMzdDNTM3LjE2OSwyMzUuNDc5IDU0Mi42MDEsMjMzLjMxMiA1NDguMjY2LDIzMy4zMTJMNjE5LjU4NSwyMzMuMzEyTDYwNS42MTIsMjUxLjA0Nkw1NTMuMTIsMjUxLjA0NkM1NTAuMzI2LDI1MS4wNDYgNTQ4LjA2MiwyNTMuMjI3IDU0OC4wNjIsMjU1LjkxOEw1NDguMDYyLDI1NS45MkM1NDguMDYyLDI1Ny4yMTIgNTQ4LjU5NSwyNTguNDUxIDU0OS41NDMsMjU5LjM2NUM1NTAuNDkyLDI2MC4yNzkgNTUxLjc3OCwyNjAuNzkyIDU1My4xMiwyNjAuNzkyTDU2OC4wODYsMjYwLjc5MloiIHN0eWxlPSJmaWxsOiNDQjdBMjg7Ii8+PC9nPjwvZz48L2c+PC9zdmc+";</script>
 
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><ellipse cx="735" cy="54" rx="13.0" ry="6.1" transform="rotate(61 735 54)" fill="#6B4220" opacity="0.15"/><ellipse cx="1011" cy="419" rx="12.9" ry="7.0" transform="rotate(131 1011 419)" fill="#DDA771" opacity="0.21"/><ellipse cx="1230" cy="640" rx="18.5" ry="5.9" transform="rotate(127 1230 640)" fill="#CB7A28" opacity="0.25"/><ellipse cx="1155" cy="83" rx="12.6" ry="6.1" transform="rotate(84 1155 83)" fill="#CB7A28" opacity="0.24"/><ellipse cx="577" cy="302" rx="16.3" ry="4.7" transform="rotate(137 577 302)" fill="#98612A" opacity="0.25"/><ellipse cx="725" cy="32" rx="13.6" ry="4.9" transform="rotate(67 725 32)" fill="#CB7A28" opacity="0.15"/><ellipse cx="1170" cy="577" rx="19.2" ry="5.3" transform="rotate(147 1170 577)" fill="#98612A" opacity="0.09"/><ellipse cx="1389" cy="547" rx="14.3" ry="5.3" transform="rotate(4 1389 547)" fill="#CB7A28" opacity="0.24"/><ellipse cx="141" cy="442" rx="11.6" ry="6.3" transform="rotate(115 141 442)" fill="#6B4220" opacity="0.24"/><ellipse cx="1279" cy="696" rx="19.0" ry="5.2" transform="rotate(20 1279 696)" fill="#98612A" opacity="0.16"/><ellipse cx="780" cy="212" rx="15.9" ry="4.7" transform="rotate(26 780 212)" fill="#CB7A28" opacity="0.25"/><ellipse cx="48" cy="308" rx="17.3" ry="5.9" transform="rotate(146 48 308)" fill="#98612A" opacity="0.24"/><ellipse cx="1468" cy="678" rx="15.9" ry="6.1" transform="rotate(60 1468 678)" fill="#CB7A28" opacity="0.16"/><ellipse cx="265" cy="562" rx="20.0" ry="6.3" transform="rotate(145 265 562)" fill="#DDA771" opacity="0.17"/><ellipse cx="518" cy="398" rx="19.9" ry="4.8" transform="rotate(34 518 398)" fill="#DDA771" opacity="0.24"/><ellipse cx="1260" cy="659" rx="18.9" ry="6.7" transform="rotate(62 1260 659)" fill="#6B4220" opacity="0.15"/><ellipse cx="153" cy="647" rx="19.6" ry="4.0" transform="rotate(176 153 647)" fill="#6B4220" opacity="0.08"/><ellipse cx="16" cy="652" rx="17.4" ry="5.4" transform="rotate(125 16 652)" fill="#DDA771" opacity="0.09"/><ellipse cx="1553" cy="417" rx="14.4" ry="4.3" transform="rotate(10 1553 417)" fill="#6B4220" opacity="0.22"/><ellipse cx="936" cy="418" rx="18.9" ry="5.5" transform="rotate(164 936 418)" fill="#DDA771" opacity="0.24"/><ellipse cx="489" cy="156" rx="19.7" ry="5.3" transform="rotate(177 489 156)" fill="#6B4220" opacity="0.17"/><ellipse cx="1148" cy="245" rx="10.9" ry="5.4" transform="rotate(49 1148 245)" fill="#98612A" opacity="0.24"/><ellipse cx="801" cy="233" rx="11.6" ry="5.6" transform="rotate(139 801 233)" fill="#CB7A28" opacity="0.10"/><ellipse cx="1320" cy="842" rx="15.2" ry="4.6" transform="rotate(98 1320 842)" fill="#DDA771" opacity="0.12"/><ellipse cx="330" cy="390" rx="10.3" ry="4.4" transform="rotate(63 330 390)" fill="#6B4220" opacity="0.12"/><ellipse cx="92" cy="162" rx="10.6" ry="5.0" transform="rotate(169 92 162)" fill="#DDA771" opacity="0.11"/><ellipse cx="479" cy="846" rx="13.0" ry="4.4" transform="rotate(43 479 846)" fill="#6B4220" opacity="0.17"/><ellipse cx="134" cy="882" rx="14.7" ry="5.0" transform="rotate(59 134 882)" fill="#CB7A28" opacity="0.18"/><ellipse cx="1550" cy="601" rx="19.4" ry="4.4" transform="rotate(171 1550 601)" fill="#6B4220" opacity="0.17"/><ellipse cx="621" cy="290" rx="13.5" ry="5.3" transform="rotate(78 621 290)" fill="#DDA771" opacity="0.24"/><ellipse cx="333" cy="682" rx="16.8" ry="4.9" transform="rotate(21 333 682)" fill="#6B4220" opacity="0.21"/><ellipse cx="1557" cy="894" rx="16.1" ry="6.1" transform="rotate(0 1557 894)" fill="#6B4220" opacity="0.16"/><ellipse cx="1535" cy="690" rx="18.5" ry="4.1" transform="rotate(124 1535 690)" fill="#6B4220" opacity="0.19"/><ellipse cx="809" cy="208" rx="16.9" ry="6.0" transform="rotate(168 809 208)" fill="#98612A" opacity="0.12"/><ellipse cx="358" cy="217" rx="10.5" ry="5.8" transform="rotate(177 358 217)" fill="#CB7A28" opacity="0.22"/><ellipse cx="1446" cy="771" rx="13.3" ry="6.3" transform="rotate(65 1446 771)" fill="#CB7A28" opacity="0.15"/><ellipse cx="629" cy="627" rx="18.4" ry="4.2" transform="rotate(49 629 627)" fill="#6B4220" opacity="0.19"/><ellipse cx="719" cy="73" rx="18.6" ry="6.6" transform="rotate(174 719 73)" fill="#CB7A28" opacity="0.19"/><ellipse cx="546" cy="339" rx="15.9" ry="6.4" transform="rotate(134 546 339)" fill="#6B4220" opacity="0.10"/><ellipse cx="1059" cy="664" rx="14.8" ry="6.9" transform="rotate(176 1059 664)" fill="#CB7A28" opacity="0.17"/><ellipse cx="200" cy="2" rx="14.9" ry="5.3" transform="rotate(74 200 2)" fill="#DDA771" opacity="0.25"/><ellipse cx="1268" cy="5" rx="14.6" ry="5.9" transform="rotate(93 1268 5)" fill="#6B4220" opacity="0.15"/><ellipse cx="509" cy="761" rx="19.7" ry="5.1" transform="rotate(34 509 761)" fill="#CB7A28" opacity="0.17"/><ellipse cx="665" cy="189" rx="12.8" ry="6.2" transform="rotate(112 665 189)" fill="#98612A" opacity="0.08"/><ellipse cx="1249" cy="422" rx="13.3" ry="5.0" transform="rotate(129 1249 422)" fill="#CB7A28" opacity="0.09"/><ellipse cx="674" cy="585" rx="11.6" ry="6.1" transform="rotate(23 674 585)" fill="#6B4220" opacity="0.22"/><ellipse cx="229" cy="721" rx="13.0" ry="4.0" transform="rotate(29 229 721)" fill="#CB7A28" opacity="0.13"/><ellipse cx="1324" cy="270" rx="18.4" ry="6.7" transform="rotate(147 1324 270)" fill="#DDA771" opacity="0.19"/><ellipse cx="1344" cy="194" rx="12.6" ry="5.1" transform="rotate(109 1344 194)" fill="#6B4220" opacity="0.17"/><ellipse cx="339" cy="807" rx="16.8" ry="5.1" transform="rotate(40 339 807)" fill="#98612A" opacity="0.13"/><ellipse cx="1281" cy="181" rx="17.5" ry="5.9" transform="rotate(13 1281 181)" fill="#98612A" opacity="0.12"/><ellipse cx="213" cy="656" rx="10.2" ry="5.2" transform="rotate(29 213 656)" fill="#DDA771" opacity="0.14"/><ellipse cx="1295" cy="638" rx="11.7" ry="7.0" transform="rotate(128 1295 638)" fill="#DDA771" opacity="0.12"/><ellipse cx="299" cy="633" rx="13.5" ry="7.0" transform="rotate(170 299 633)" fill="#CB7A28" opacity="0.22"/><ellipse cx="1080" cy="875" rx="18.3" ry="5.8" transform="rotate(38 1080 875)" fill="#DDA771" opacity="0.14"/><ellipse cx="1500" cy="870" rx="15.9" ry="6.3" transform="rotate(63 1500 870)" fill="#DDA771" opacity="0.11"/><ellipse cx="1294" cy="350" rx="17.1" ry="6.6" transform="rotate(24 1294 350)" fill="#DDA771" opacity="0.18"/><ellipse cx="299" cy="666" rx="18.9" ry="6.1" transform="rotate(175 299 666)" fill="#DDA771" opacity="0.24"/><ellipse cx="854" cy="720" rx="10.6" ry="5.5" transform="rotate(67 854 720)" fill="#6B4220" opacity="0.18"/><ellipse cx="1209" cy="479" rx="13.1" ry="4.5" transform="rotate(150 1209 479)" fill="#98612A" opacity="0.17"/><ellipse cx="880" cy="315" rx="13.9" ry="4.9" transform="rotate(5 880 315)" fill="#98612A" opacity="0.09"/><ellipse cx="914" cy="189" rx="18.3" ry="5.0" transform="rotate(140 914 189)" fill="#6B4220" opacity="0.12"/><ellipse cx="1111" cy="649" rx="19.1" ry="5.1" transform="rotate(76 1111 649)" fill="#98612A" opacity="0.25"/><ellipse cx="811" cy="725" rx="11.1" ry="6.0" transform="rotate(178 811 725)" fill="#CB7A28" opacity="0.24"/><ellipse cx="639" cy="51" rx="15.5" ry="4.4" transform="rotate(164 639 51)" fill="#CB7A28" opacity="0.08"/><ellipse cx="1589" cy="111" rx="14.7" ry="6.3" transform="rotate(86 1589 111)" fill="#98612A" opacity="0.20"/><ellipse cx="128" cy="666" rx="16.4" ry="4.7" transform="rotate(131 128 666)" fill="#6B4220" opacity="0.10"/><ellipse cx="1096" cy="715" rx="15.4" ry="6.4" transform="rotate(150 1096 715)" fill="#6B4220" opacity="0.16"/><ellipse cx="1161" cy="286" rx="19.3" ry="6.7" transform="rotate(10 1161 286)" fill="#DDA771" opacity="0.13"/><ellipse cx="1212" cy="838" rx="16.6" ry="4.8" transform="rotate(149 1212 838)" fill="#6B4220" opacity="0.21"/><ellipse cx="412" cy="665" rx="19.3" ry="5.3" transform="rotate(91 412 665)" fill="#6B4220" opacity="0.23"/><ellipse cx="1012" cy="580" rx="16.9" ry="4.9" transform="rotate(76 1012 580)" fill="#DDA771" opacity="0.10"/><ellipse cx="1131" cy="753" rx="16.4" ry="5.1" transform="rotate(126 1131 753)" fill="#6B4220" opacity="0.14"/><ellipse cx="1365" cy="648" rx="18.8" ry="5.6" transform="rotate(130 1365 648)" fill="#CB7A28" opacity="0.20"/><ellipse cx="1564" cy="853" rx="11.9" ry="4.4" transform="rotate(66 1564 853)" fill="#98612A" opacity="0.17"/><ellipse cx="26" cy="175" rx="19.7" ry="4.6" transform="rotate(82 26 175)" fill="#CB7A28" opacity="0.25"/><ellipse cx="486" cy="658" rx="10.1" ry="4.8" transform="rotate(176 486 658)" fill="#6B4220" opacity="0.08"/><ellipse cx="283" cy="372" rx="14.8" ry="5.3" transform="rotate(15 283 372)" fill="#6B4220" opacity="0.26"/><ellipse cx="216" cy="579" rx="18.4" ry="7.0" transform="rotate(72 216 579)" fill="#DDA771" opacity="0.24"/><ellipse cx="393" cy="562" rx="12.6" ry="4.9" transform="rotate(151 393 562)" fill="#98612A" opacity="0.11"/><ellipse cx="555" cy="395" rx="14.7" ry="4.4" transform="rotate(137 555 395)" fill="#CB7A28" opacity="0.23"/><ellipse cx="1432" cy="575" rx="15.8" ry="4.0" transform="rotate(11 1432 575)" fill="#98612A" opacity="0.13"/><ellipse cx="1376" cy="771" rx="13.0" ry="4.8" transform="rotate(59 1376 771)" fill="#CB7A28" opacity="0.23"/><ellipse cx="1042" cy="742" rx="17.1" ry="6.1" transform="rotate(14 1042 742)" fill="#98612A" opacity="0.20"/><ellipse cx="517" cy="118" rx="11.6" ry="6.4" transform="rotate(82 517 118)" fill="#98612A" opacity="0.09"/><ellipse cx="1555" cy="105" rx="12.1" ry="5.1" transform="rotate(88 1555 105)" fill="#CB7A28" opacity="0.17"/><ellipse cx="820" cy="271" rx="12.7" ry="4.9" transform="rotate(10 820 271)" fill="#6B4220" opacity="0.24"/><ellipse cx="861" cy="753" rx="19.9" ry="6.4" transform="rotate(44 861 753)" fill="#98612A" opacity="0.09"/><ellipse cx="1441" cy="29" rx="19.6" ry="6.6" transform="rotate(171 1441 29)" fill="#CB7A28" opacity="0.15"/><ellipse cx="130" cy="216" rx="18.1" ry="6.9" transform="rotate(86 130 216)" fill="#CB7A28" opacity="0.11"/><ellipse cx="282" cy="8" rx="16.2" ry="5.6" transform="rotate(94 282 8)" fill="#DDA771" opacity="0.24"/><ellipse cx="1285" cy="32" rx="18.3" ry="6.1" transform="rotate(177 1285 32)" fill="#98612A" opacity="0.16"/><ellipse cx="1338" cy="842" rx="16.5" ry="5.2" transform="rotate(51 1338 842)" fill="#6B4220" opacity="0.15"/><ellipse cx="749" cy="827" rx="14.0" ry="6.1" transform="rotate(48 749 827)" fill="#DDA771" opacity="0.15"/><ellipse cx="11" cy="518" rx="11.0" ry="6.2" transform="rotate(168 11 518)" fill="#DDA771" opacity="0.10"/><ellipse cx="1141" cy="203" rx="10.4" ry="6.8" transform="rotate(75 1141 203)" fill="#6B4220" opacity="0.18"/><ellipse cx="1546" cy="95" rx="17.3" ry="6.8" transform="rotate(140 1546 95)" fill="#98612A" opacity="0.19"/><ellipse cx="483" cy="617" rx="12.2" ry="5.5" transform="rotate(145 483 617)" fill="#6B4220" opacity="0.10"/><ellipse cx="1520" cy="724" rx="12.9" ry="4.1" transform="rotate(109 1520 724)" fill="#DDA771" opacity="0.17"/><ellipse cx="879" cy="37" rx="14.2" ry="5.1" transform="rotate(169 879 37)" fill="#6B4220" opacity="0.17"/><ellipse cx="95" cy="566" rx="15.9" ry="5.9" transform="rotate(73 95 566)" fill="#CB7A28" opacity="0.19"/><ellipse cx="742" cy="335" rx="17.1" ry="4.4" transform="rotate(115 742 335)" fill="#98612A" opacity="0.09"/><ellipse cx="953" cy="280" rx="13.1" ry="6.1" transform="rotate(109 953 280)" fill="#DDA771" opacity="0.14"/><ellipse cx="54" cy="693" rx="16.4" ry="6.0" transform="rotate(146 54 693)" fill="#98612A" opacity="0.26"/><ellipse cx="783" cy="186" rx="18.5" ry="6.0" transform="rotate(31 783 186)" fill="#DDA771" opacity="0.24"/><ellipse cx="1180" cy="3" rx="14.6" ry="6.6" transform="rotate(141 1180 3)" fill="#DDA771" opacity="0.18"/><ellipse cx="1332" cy="492" rx="16.1" ry="6.0" transform="rotate(79 1332 492)" fill="#98612A" opacity="0.24"/><ellipse cx="98" cy="406" rx="13.1" ry="5.8" transform="rotate(104 98 406)" fill="#98612A" opacity="0.16"/><ellipse cx="148" cy="487" rx="19.9" ry="5.9" transform="rotate(74 148 487)" fill="#6B4220" opacity="0.24"/><ellipse cx="782" cy="430" rx="16.0" ry="6.5" transform="rotate(72 782 430)" fill="#6B4220" opacity="0.21"/><ellipse cx="9" cy="212" rx="16.7" ry="4.8" transform="rotate(78 9 212)" fill="#98612A" opacity="0.15"/><ellipse cx="1067" cy="436" rx="11.1" ry="6.1" transform="rotate(112 1067 436)" fill="#DDA771" opacity="0.13"/><ellipse cx="1319" cy="365" rx="12.2" ry="4.0" transform="rotate(136 1319 365)" fill="#6B4220" opacity="0.11"/><ellipse cx="1217" cy="304" rx="14.4" ry="4.4" transform="rotate(161 1217 304)" fill="#6B4220" opacity="0.14"/><ellipse cx="1295" cy="842" rx="14.8" ry="5.1" transform="rotate(105 1295 842)" fill="#DDA771" opacity="0.12"/><ellipse cx="1360" cy="400" rx="12.8" ry="6.1" transform="rotate(45 1360 400)" fill="#DDA771" opacity="0.08"/><ellipse cx="961" cy="708" rx="12.4" ry="6.3" transform="rotate(95 961 708)" fill="#DDA771" opacity="0.17"/><ellipse cx="1060" cy="75" rx="14.7" ry="6.6" transform="rotate(154 1060 75)" fill="#6B4220" opacity="0.25"/><ellipse cx="488" cy="463" rx="12.8" ry="5.4" transform="rotate(86 488 463)" fill="#DDA771" opacity="0.23"/><ellipse cx="734" cy="390" rx="13.3" ry="6.1" transform="rotate(176 734 390)" fill="#DDA771" opacity="0.13"/></svg></div>
 
@@ -2494,24 +2494,8 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
     });
   }
   function poserImage(doc, im) { if (doc._y + im.h > 282) { doc.addPage(); doc._y = 20; } doc.addImage(im.data, 'JPEG', 14, doc._y, im.w, im.h, undefined, 'FAST'); doc._y += im.h + 5; }
-  var libZone = function (t) { return plat(t).replace('≤ ', '<= '); };
 
-  APP.exporterPdfGrille = function () {
-    return attente('Préparation du PDF…', charger('jspdf').then(function () { return charger('autotable'); }).then(function () {
-      var e = S.etat, doc = nouveauPdf('Grille tarifaire granulés de bois', H.CONFIG.SOCIETE + ' · Date d\'effet : ' + H.dateFr(e.date_grille) + ' · Édité le ' + H.dateFr(APP.aujourdhui()));
-      section(doc, 'Granulés en palette');
-      tableau(doc, ['Produit', 'Prix HT (EUR)', 'TVA', 'Prix TTC (EUR)'], Object.keys(e.palettes).map(function (k) { return [k, H.dec(e.palettes[k].ht), H.tauxFmt(e.tva_march), H.dec(e.palettes[k].ttc)]; }));
-      section(doc, 'Granulés en vrac');
-      tableau(doc, ['Palier', 'HT / tonne (EUR)', 'TVA', 'TTC / tonne (EUR)', 'Total TTC (EUR)'], Object.keys(e.vrac).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return [t + ' T', H.dec(e.vrac[t].ht), H.tauxFmt(e.tva_march), H.dec(e.vrac[t].ttc), H.dec(H.r2(t * e.vrac[t].ttc))]; }));
-      section(doc, 'Frais de livraison - palettes');
-      para(doc, 'Frais déterminés par la distance routière réelle entre le dépôt de Saint-Sulpice-la-Pointe et l\'adresse de livraison. À partir de deux palettes, les frais sont facturés une seule fois.');
-      tableau(doc, ['Zone', 'Distance', '72 h HT', '72 h TTC', '15 j HT', '15 j TTC', 'TVA'], H.libellesZones(e.zones, e.tva_livr).map(function (z) { return [z.Zone, libZone(z.Distance), H.dec(z['72 h HT']), H.dec(z['72 h TTC']), H.dec(z['15 j HT']), H.dec(z['15 j TTC']), H.tauxFmt(z.TVA ? e.tva_livr : e.tva_livr)]; }));
-      section(doc, 'Frais de livraison - vrac');
-      para(doc, 'Livraison offerte jusqu\'à ' + H.dec(e.franchise_km, 0) + ' km. Au-delà : ' + H.dec(e.prix_km_ht) + ' EUR HT (' + H.dec(e.prix_km_ttc) + ' EUR TTC) par kilomètre supplémentaire, calculé sur la distance routière réelle.');
-      pied(doc, H.CONFIG.SOCIETE + ' · ' + H.CONFIG.TELEPHONE + ' · Document indicatif à usage interne. TVA marchandise ' + H.tauxFmt(e.tva_march) + ', TVA livraison ' + H.tauxFmt(e.tva_livr) + ' - taux paramétrés dans l\'outil et à confirmer auprès du service comptable. Ne vaut pas offre contractuelle. Tarifs susceptibles de modification sans préavis.');
-      doc.save(nom('pdf')); APP.toast('PDF téléchargé.');
-    }));
-  };
+  /* Grille tarifaire : export PDF dans pdf-grille.js (modèle de la grille Energies, charte Hympyr Granulés). */
 
   APP.exporterPdfAnalyse = function (base, ref) {
     return attente('Préparation du rapport…', charger('jspdf').then(function () { return charger('autotable'); }).then(function () {
@@ -2558,6 +2542,289 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       });
     }));
   };
+})();
+
+/* =====================================================================
+   Cockpit granulés · export PDF de la grille tarifaire (A4 paysage, texte vectoriel, Poppins)
+   Reprend le modèle de la grille Hympyr Energies (outil hym_grille_tarifaire) :
+   logo en haut à gauche, pastille « document interne · confidentiel », titre, encadré de date à droite,
+   bandeaux de famille, cartes produits, cellules de prix TTC (HT en dessous), zone de prise de commande, pied de page.
+   Charte Hympyr Granulés : Brun écorce #3D2408, Orange action #98612A, Orange granulé #CB7A28, Matière #EEE2D0,
+   fond Craie. Pas de code couleur propre aux palettes ou au vrac (demande de Quentin, 30/11/2026).
+   Variations : comparées à la dernière grille Hympyr archivée dans l'historique avant la date d'effet
+   (vert = hausse, rouge = baisse, même convention que la grille Energies).
+   Remplace l'ancien export A4 portrait d'exports.js (APP.exporterPdfGrille).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var APP = window.APP, H = APP.H, S = APP.store;
+  var JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  var FONTS = 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/poppins/';
+  var MARQUE = 'Hympyr Granulés';
+  var TITRE = 'Grille Tarifaire - ' + MARQUE;
+  var K = { deep: '#3D2408', action: '#98612A', accent: '#CB7A28', matiere: '#EEE2D0', graphite: '#1D2226', gris: '#5B636A', filet: '#DEDCD5', craie: '#F5F4F0', blanc: '#FFFFFF',
+    hausse: '#1E9E5A', baisse: '#D93B3B', neutre: '#8A9096' };
+  var W = 297, Hp = 210, M = 12;
+  var SACS = 72, KG_SAC = 15;   // palette de 72 sacs de 15 kg
+
+  var cache = {};
+  function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+  function charger() {
+    if (window.jspdf) return Promise.resolve();
+    return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = JSPDF; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = function () { ko(new Error('Bibliothèque PDF indisponible (connexion ?).')); }; document.head.appendChild(s); });
+  }
+  function police(f) {
+    if (cache[f] !== undefined) return Promise.resolve(cache[f]);
+    return fetch(FONTS + f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return (cache[f] = b64(b)); }, function () { return (cache[f] = null); });
+  }
+  /* Logo SVG (intégré dans la page au build) -> PNG haute définition : jsPDF n'intègre pas le SVG */
+  function logo() {
+    if (cache.logo !== undefined) return Promise.resolve(cache.logo);
+    var src = window.HYM_LOGO_PDF || ((document.querySelector('img.logo[alt]') || {}).src) || '';
+    if (!src) return Promise.resolve(cache.logo = null);
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var r = (im.naturalWidth || 2782) / (im.naturalHeight || 457), w = 1600, h = Math.round(w / r);
+          var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+          cache.logo = { data: c.toDataURL('image/png'), r: r };
+        } catch (e) { cache.logo = null; }
+        res(cache.logo);
+      };
+      im.onerror = function () { res(cache.logo = null); };
+      im.src = src;
+    });
+  }
+  function rgb(h) { return h.replace('#', '').match(/../g).map(function (x) { return parseInt(x, 16); }); }
+  function teinte(h, p) { return '#' + rgb(h).map(function (v) { return Math.round(255 - (255 - v) * p).toString(16).padStart(2, '0'); }).join(''); }
+  // espaces insécables du format français -> espace simple (absents de certaines polices PDF)
+  function txt(s) { return String(s === null || s === undefined ? '' : s).replace(/[  ]/g, ' '); }
+  function euro(n) { return txt(H.eur(n)); }
+  function nomProduit(k) { return /^piveteau$/i.test(String(k).trim()) ? 'Piveteau Bois' : k; }
+
+  /* Dernière grille Hympyr archivée avant la date d'effet : base des variations (null si aucune) */
+  function grillePrecedente(e) {
+    var d0 = H.dateIso(e.date_grille), lignes = (e.historique || []).filter(function (l) { return l.type_acteur === 'Interne' && /^hympyr/i.test(l.acteur || '') && l.date && l.date < d0; });
+    if (!lignes.length) return null;
+    var d = lignes.reduce(function (m, l) { return l.date > m ? l.date : m; }, '');
+    var p = { date: d, palettes: {}, vrac: {} };
+    lignes.filter(function (l) { return l.date === d; }).forEach(function (l) {
+      if (l.conditionnement === 'Palette') p.palettes[l.produit] = Number(l.prix_ttc);
+      else if (l.conditionnement === 'Vrac' && l.palier_t !== null) p.vrac[Number(l.palier_t)] = Number(l.prix_ttc);
+    });
+    return p;
+  }
+
+  function construire(e) {
+    var prec = grillePrecedente(e);
+    return charger().then(function () {
+      return Promise.all(['Poppins-Regular.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf'].map(police).concat([logo()]));
+    }).then(function (res) {
+      var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true });
+      doc.setProperties({ title: TITRE, subject: 'Grille tarifaire granulés de bois en vigueur à partir du ' + H.dateFr(e.date_grille) + ' · document interne et confidentiel', author: MARQUE, creator: 'Cockpit granulés Hympyr' });
+
+      // Poppins si disponible, sinon Helvetica (le PDF reste lisible hors ligne)
+      var F = 'helvetica', lg = res[3];
+      if (res[0] && res[1] && res[2]) {
+        doc.addFileToVFS('P-r.ttf', res[0]); doc.addFont('P-r.ttf', 'Poppins', 'normal');
+        doc.addFileToVFS('P-sb.ttf', res[1]); doc.addFont('P-sb.ttf', 'Poppins', 'semibold');
+        doc.addFileToVFS('P-b.ttf', res[2]); doc.addFont('P-b.ttf', 'Poppins', 'bold');
+        F = 'Poppins';
+      }
+      function font(style, size, color) { doc.setFont(F, F === 'helvetica' && style === 'semibold' ? 'bold' : style); doc.setFontSize(size); doc.setTextColor.apply(doc, rgb(color || K.graphite)); }
+      function fill(c) { doc.setFillColor.apply(doc, rgb(c)); }
+      function stroke(c, w) { doc.setDrawColor.apply(doc, rgb(c)); doc.setLineWidth(w || .2); }
+      function box(x, y, w, h, rr, c, line) { fill(c); if (line) { stroke(line[0], line[1]); doc.roundedRect(x, y, w, h, rr, rr, 'FD'); } else doc.roundedRect(x, y, w, h, rr, rr, 'F'); }
+      /* Variation : pastille verte (hausse), rouge (baisse), grise (inchangé), centrée en (cx, y) */
+      function variation(cx, y, delta) {
+        if (delta === null || isNaN(delta)) return;
+        delta = H.r2(delta);
+        var up = delta > 0, down = delta < 0, coul = up ? K.hausse : down ? K.baisse : K.neutre;
+        var lib = up ? '+' + euro(delta) : down ? '−' + euro(-delta) : 'Inchangé';
+        font('semibold', 6.2, K.blanc);
+        var w = doc.getTextWidth(lib) + 8, h = 4.4, x = cx - w / 2;
+        box(x, y, w, h, 2.2, coul); fill(K.blanc);
+        var ax = x + 3, ay = y + h / 2;
+        if (up) doc.triangle(ax - 1.4, ay + .9, ax + 1.4, ay + .9, ax, ay - 1.1, 'F');
+        else if (down) doc.triangle(ax - 1.4, ay - .9, ax + 1.4, ay - .9, ax, ay + 1.1, 'F');
+        else { doc.rect(ax - 1.3, ay - .8, 2.6, .5, 'F'); doc.rect(ax - 1.3, ay + .3, 2.6, .5, 'F'); }
+        doc.text(lib, x + 5.2, ay + 1.05);
+      }
+      /* Bandeau de famille (Brun écorce), comme FIOUL / GNR sur la grille Energies */
+      function bandeau(x, y, w, titre, detail) {
+        box(x, y, w, 8.5, 2.6, K.deep);
+        font('bold', 9.6, K.blanc); doc.text(titre, x + 4, y + 5.9, { charSpace: .5 });
+        if (detail) { var tw = doc.getTextWidth(titre) + titre.length * .5; font('normal', 6.8, K.matiere); doc.text(txt(detail), x + 4 + tw + 5, y + 5.8); }
+      }
+      function libelle(x, y, w, h, t1, t2) {
+        box(x, y, w, h, 2.6, K.blanc, [K.filet, .25]);
+        font('bold', 8.6, K.deep); doc.text(t1, x + 4, y + h / 2 + (t2 ? .1 : 1.2));
+        if (t2) { font('normal', 6.2, K.gris); doc.text(txt(t2), x + 4, y + h / 2 + 3.9); }
+      }
+      /* Cellule de prix : TTC mis en valeur, HT lisible dessous, ligne d'aide et variation éventuelles */
+      function prix(x, y, w, h, ttc, ht, aide, delta, grand) {
+        box(x, y, w, h, 2.6, teinte(K.matiere, .55));
+        fill(K.accent); doc.roundedRect(x + 1.3, y + 2.2, 1.1, h - 4.4, .55, .55, 'F');   // filet Orange granulé
+        var cx = x + w / 2 + .8, top = y + (grand ? 7.6 : 6.4);
+        font('bold', grand ? 13.6 : 10.4, K.deep); doc.text(euro(ttc), cx, top, { align: 'center' });
+        font('bold', grand ? 7.8 : 6.6, K.graphite); doc.text('HT ' + euro(ht), cx, top + (grand ? 4.4 : 3.7), { align: 'center' });
+        if (aide) { font('normal', grand ? 6.4 : 5.8, K.gris); doc.text(txt(aide), cx, top + (grand ? 8.4 : 7.2), { align: 'center' }); }
+        if (delta !== undefined && delta !== null) variation(cx, y + h - 6, delta);
+      }
+
+      var tm = Number(e.tva_march), tl = Number(e.tva_livr);
+
+      // fond Craie (charte : remplace le blanc pur des grands aplats) et halo orange discret en haut à gauche
+      fill(K.craie); doc.rect(0, 0, W, Hp, 'F');
+      fill(teinte(K.accent, .08)); doc.circle(-6, -10, 60, 'F');
+      fill(teinte(K.accent, .13)); doc.circle(-14, -18, 44, 'F');
+
+      /* ---------- 1. en-tête ---------- */
+      var lh = 11, lw = lg ? lh * lg.r : 66;
+      if (lg) doc.addImage(lg.data, 'PNG', M, M, lw, lh);
+      else { font('bold', 16, K.deep); doc.text('HYMPYR GRANULÉS', M, M + 8); }
+
+      font('semibold', 6.4, K.blanc);
+      var conf = 'DOCUMENT INTERNE · CONFIDENTIEL', cwr = doc.getTextWidth(conf) + conf.length * .28 + 10;
+      box(M + lw + 6, M + 2.6, cwr, 5.8, 2.9, K.deep);
+      fill(K.accent); doc.circle(M + lw + 9.2, M + 5.5, .9, 'F');
+      doc.text(conf, M + lw + 11.4, M + 6.6, { charSpace: .28 });
+
+      font('bold', 17, K.deep); doc.text(TITRE, M, M + 22);
+      font('semibold', 8.6, K.action); doc.text('TARIFS TTC · GRANULÉS DE BOIS EN PALETTE ET EN VRAC', M, M + 27.6, { charSpace: .2 });
+      font('normal', 7.8, K.gris);
+      doc.text(txt('Prix en € · HT = TTC ÷ ' + H.dec(1 + tm, 2) + ' · TVA marchandise ' + H.tauxFmt(tm) + ', TVA livraison ' + H.tauxFmt(tl)), M, M + 32);
+
+      // date d'effet : encadré distinctif, en haut à droite
+      var pw = 74, ph = 31, px = W - M - pw, py = M;
+      box(px, py, pw, ph, 4, K.deep);
+      fill(K.action); doc.roundedRect(px, py + ph - 9.5, pw, 9.5, 4, 4, 'F'); doc.rect(px, py + ph - 9.5, pw, 4, 'F');
+      font('semibold', 6.4, K.accent); doc.text("DATE D'EFFET", px + pw / 2, py + 6.8, { align: 'center', charSpace: .45 });
+      font('bold', 12.5, K.blanc); doc.text('à partir du ' + H.dateFr(e.date_grille), px + pw / 2, py + 14.4, { align: 'center' });
+      font('normal', 6.6, K.matiere); doc.text(txt('Éditée le ' + H.dateFr(APP.aujourdhui())), px + pw / 2, py + 19.2, { align: 'center' });
+      font('normal', 6.4, K.blanc);
+      doc.text(prec ? txt('Variations comparées à la grille du ' + H.dateFr(prec.date)) : 'Aucune grille archivée : pas de variation', px + pw / 2, py + ph - 3.7, { align: 'center' });
+
+      // dépôt et contact (à la place des codes dépôt de la grille Energies)
+      var dw = 58, dx = px - 5 - dw;
+      box(dx, py, dw, ph, 4, K.blanc, [K.filet, .25]);
+      font('semibold', 6.4, K.action); doc.text('DÉPÔT ET COMMANDES', dx + 4.5, py + 6.4, { charSpace: .45 });
+      [['Dépôt', 'Saint-Sulpice-la-Pointe (81)'], ['Téléphone', H.CONFIG.TELEPHONE], ['Palette', SACS + ' sacs de ' + KG_SAC + ' kg'], ['Vrac', 'à partir de 2 tonnes']].forEach(function (l, i) {
+        var yy = py + 11.4 + i * 4.6;
+        fill(K.matiere); doc.circle(dx + 6.1, yy - 1, 1.6, 'F');
+        fill(K.accent); doc.circle(dx + 6.1, yy - 1, .6, 'F');
+        font('semibold', 6.8, K.deep); doc.text(l[0], dx + 9.6, yy + .2);
+        font('normal', 6.8, K.graphite); doc.text(txt(l[1]), dx + 24, yy + .2);
+      });
+
+      var gap = 1.2, lab = 40, y = py + ph + 7;
+
+      /* ---------- 2. palettes (à gauche) et frais de livraison des palettes (à droite) ---------- */
+      var marques = Object.keys(e.palettes || {});
+      var gW = 120, x0 = M + lab + gap, pcw = (M + gW - x0 - (marques.length - 1) * gap) / Math.max(1, marques.length);
+      bandeau(M + lab + gap, y, M + gW - x0, 'PALETTE', SACS + ' sacs de ' + KG_SAC + ' kg, soit ' + H.dec(SACS * KG_SAC / 1000, 2) + ' t');
+      var zx = M + gW + 6, zW = W - M - zx, zl = 22;
+      bandeau(zx, y, zW, 'LIVRAISON PALETTES', 'selon la distance routière depuis le dépôt');
+      y += 8.5 + gap;
+
+      // cartes produits (marques) et en-têtes de zones
+      var prodH = 12;
+      font('semibold', 6.6, K.gris); doc.text('PRIX PAR PALETTE', M + 2, y + prodH - 2.2, { charSpace: .35 });
+      marques.forEach(function (k, i) {
+        var x = x0 + i * (pcw + gap);
+        box(x, y, pcw, prodH, 2.6, K.action);
+        var tz = 8.4; font('bold', tz, K.blanc); while (doc.getTextWidth(txt(nomProduit(k))) > pcw - 6 && tz > 6) { tz -= .2; font('bold', tz, K.blanc); }   // le nom tient dans sa carte
+        doc.text(txt(nomProduit(k)), x + pcw / 2, y + 5.6, { align: 'center' });
+        font('normal', 6.2, K.matiere); doc.text('Granulés de bois en sacs', x + pcw / 2, y + prodH - 2.4, { align: 'center' });
+      });
+      var zones = H.libellesZones(e.zones || [], tl), zcw = (zW - zl - gap - (zones.length - 1) * gap) / Math.max(1, zones.length);
+      zones.forEach(function (z, i) {
+        var x = zx + zl + gap + i * (zcw + gap);
+        box(x, y, zcw, prodH, 2.6, K.action);
+        font('bold', 8, K.blanc); doc.text(txt(z.Zone), x + zcw / 2, y + 5.4, { align: 'center' });
+        font('normal', 6.2, K.matiere); doc.text(txt(z.Distance).replace('≤', 'jusqu\'à').replace(/^>\s*/, 'plus de '), x + zcw / 2, y + prodH - 2.4, { align: 'center' });
+      });
+      y += prodH + gap;
+
+      // prix des palettes (grande cellule sur la hauteur des deux lignes de livraison)
+      var lh2 = 13.2, bloc = 2 * lh2 + gap;
+      libelle(M, y, lab, bloc, 'La palette', 'Prix unitaire, hors livraison');
+      marques.forEach(function (k, i) {
+        var p = e.palettes[k], x = x0 + i * (pcw + gap);
+        var d = prec && prec.palettes[k] !== undefined ? Number(p.ttc) - prec.palettes[k] : null;
+        prix(x, y, pcw, bloc, p.ttc, p.ht, 'soit ' + euro(H.r2(p.ttc / SACS)) + ' TTC le sac', d, true);
+      });
+      [['72 h', '72 h TTC', '72 h HT', 'Livraison express'], ['15 j', '15 j TTC', '15 j HT', 'Livraison standard']].forEach(function (d, j) {
+        var yy = y + j * (lh2 + gap);
+        box(zx, yy, zl, lh2, 2.6, K.blanc, [K.filet, .25]);
+        font('bold', 8.4, K.deep); doc.text(d[0], zx + 3.2, yy + lh2 / 2 + .1);
+        font('normal', 5.6, K.gris); doc.text(d[3], zx + 3.2, yy + lh2 / 2 + 3.6);
+        zones.forEach(function (z, i) { prix(zx + zl + gap + i * (zcw + gap), yy, zcw, lh2, z[d[1]], z[d[2]]); });
+      });
+      y += bloc + 2;
+      font('normal', 6.4, K.gris);
+      doc.text('Frais de livraison facturés une seule fois par commande, quel que soit le nombre de palettes.', zx, y + 2.4);
+      y += 6;
+
+      /* ---------- 3. vrac : un palier par colonne ---------- */
+      var paliers = Object.keys(e.vrac || {}).map(Number).sort(function (a, b) { return a - b; });
+      var vx0 = M + lab + gap, vcw = (W - M - vx0 - (paliers.length - 1) * gap) / Math.max(1, paliers.length);
+      bandeau(vx0, y, W - M - vx0, 'VRAC', 'prix à la tonne selon la quantité livrée, à partir de 2 t');
+      y += 8.5 + gap;
+      var palH = 8;
+      font('semibold', 6.6, K.gris); doc.text('QUANTITÉ LIVRÉE', M + 2, y + palH - 2.4, { charSpace: .35 });
+      paliers.forEach(function (t, i) {
+        var x = vx0 + i * (vcw + gap);
+        box(x, y, vcw, palH, 2.6, K.action);
+        font('bold', 8.6, K.blanc); doc.text(H.dec(t, 0) + ' tonne' + (t > 1 ? 's' : ''), x + vcw / 2, y + 5.3, { align: 'center' });
+      });
+      y += palH + gap;
+      var vh = prec ? 22 : 17;
+      libelle(M, y, lab, vh, 'La tonne', 'Granulés vrac');
+      paliers.forEach(function (t, i) {
+        var p = e.vrac[t], d = prec && prec.vrac[t] !== undefined ? Number(p.ttc) - prec.vrac[t] : null;
+        prix(vx0 + i * (vcw + gap), y, vcw, vh, p.ttc, p.ht, 'total ' + euro(H.r2(t * p.ttc)), d, false);
+      });
+      y += vh + 2;
+      font('normal', 6.4, K.gris);
+      doc.text(txt('Livraison vrac offerte jusqu\'à ' + H.dec(e.franchise_km, 0) + ' km du dépôt. Au-delà : ' + euro(e.prix_km_ttc) + ' TTC (' + euro(e.prix_km_ht) + ' HT) par kilomètre supplémentaire, sur la distance routière réelle.'), M, y + 2.4);
+      y += 7;
+
+      /* ---------- 4. prise de commande (zone à remplir à la main, comme la grille Energies) ---------- */
+      font('semibold', 6.4, K.action); doc.text('PRISE DE COMMANDE', M, y + 2.2, { charSpace: .45 });
+      var lpc = doc.getTextWidth('PRISE DE COMMANDE') + 17 * .45 + 4;
+      font('normal', 6.4, K.gris); doc.text('Notez la quantité, le délai et les commentaires, pas le tarif.', M + lpc, y + 2.2);
+      y += 3.8;
+      var rh = 7, rows = ['Palette', 'Vrac'], cols = [M + lab + gap / 2, M + 120, M + 190];
+      rows.forEach(function (t, i) {
+        var yy = y + i * rh;
+        fill(i % 2 ? K.craie : K.blanc); doc.rect(M, yy, W - 2 * M, rh, 'F');
+        font('semibold', 7, K.graphite); doc.text(t, M + 4, yy + 3.9);
+      });
+      stroke(K.filet, .25);
+      doc.roundedRect(M, y, W - 2 * M, rows.length * rh, 1.6, 1.6, 'S');
+      doc.line(M, y + rh, W - M, y + rh);
+      cols.forEach(function (cx) { doc.line(cx, y, cx, y + rows.length * rh); });
+
+      /* ---------- 5. pied de page ---------- */
+      stroke(K.filet, .3); doc.line(M, Hp - M - 4.2, W - M, Hp - M - 4.2);
+      fill(K.deep); doc.roundedRect(M, Hp - M - 2.4, 2.6, 2.6, .6, .6, 'F');
+      font('semibold', 6.6, K.deep); doc.text('Document interne et confidentiel', M + 4.2, Hp - M - .3);
+      font('normal', 6.6, K.gris); doc.text(' · réservé aux équipes ' + MARQUE + ', ne pas transmettre aux clients. Taux de TVA à confirmer par la comptabilité.', M + 4.2 + doc.getTextWidth('Document interne et confidentiel') + .4, Hp - M - .3);
+      doc.text(txt(MARQUE + ' · ' + H.CONFIG.TELEPHONE), W - M, Hp - M - .3, { align: 'right' });
+      return doc;
+    });
+  }
+
+  APP.exporterPdfGrille = function () {
+    APP.toast('Préparation du PDF…');
+    return construire(S.etat).then(function (doc) {
+      doc.save('grille_tarifaire_granules_' + String(S.etat.date_grille || APP.aujourdhui()).replace(/-/g, '') + '.pdf');
+      APP.toast('PDF téléchargé.');
+    }).catch(function (err) { APP.toast((err && err.message) || 'Export PDF impossible.', 'err'); throw err; });
+  };
+  APP.construirePdfGrille = construire;   // utilisé par les tests de rendu
 })();
 
 /* Cockpit granulés · démarrage : connexion des membres, en-tête, paramètres, synchronisation, navigation. */

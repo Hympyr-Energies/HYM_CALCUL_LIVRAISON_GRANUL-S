@@ -158,24 +158,8 @@
     });
   }
   function poserImage(doc, im) { if (doc._y + im.h > 282) { doc.addPage(); doc._y = 20; } doc.addImage(im.data, 'JPEG', 14, doc._y, im.w, im.h, undefined, 'FAST'); doc._y += im.h + 5; }
-  var libZone = function (t) { return plat(t).replace('≤ ', '<= '); };
 
-  APP.exporterPdfGrille = function () {
-    return attente('Préparation du PDF…', charger('jspdf').then(function () { return charger('autotable'); }).then(function () {
-      var e = S.etat, doc = nouveauPdf('Grille tarifaire granulés de bois', H.CONFIG.SOCIETE + ' · Date d\'effet : ' + H.dateFr(e.date_grille) + ' · Édité le ' + H.dateFr(APP.aujourdhui()));
-      section(doc, 'Granulés en palette');
-      tableau(doc, ['Produit', 'Prix HT (EUR)', 'TVA', 'Prix TTC (EUR)'], Object.keys(e.palettes).map(function (k) { return [k, H.dec(e.palettes[k].ht), H.tauxFmt(e.tva_march), H.dec(e.palettes[k].ttc)]; }));
-      section(doc, 'Granulés en vrac');
-      tableau(doc, ['Palier', 'HT / tonne (EUR)', 'TVA', 'TTC / tonne (EUR)', 'Total TTC (EUR)'], Object.keys(e.vrac).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return [t + ' T', H.dec(e.vrac[t].ht), H.tauxFmt(e.tva_march), H.dec(e.vrac[t].ttc), H.dec(H.r2(t * e.vrac[t].ttc))]; }));
-      section(doc, 'Frais de livraison - palettes');
-      para(doc, 'Frais déterminés par la distance routière réelle entre le dépôt de Saint-Sulpice-la-Pointe et l\'adresse de livraison. À partir de deux palettes, les frais sont facturés une seule fois.');
-      tableau(doc, ['Zone', 'Distance', '72 h HT', '72 h TTC', '15 j HT', '15 j TTC', 'TVA'], H.libellesZones(e.zones, e.tva_livr).map(function (z) { return [z.Zone, libZone(z.Distance), H.dec(z['72 h HT']), H.dec(z['72 h TTC']), H.dec(z['15 j HT']), H.dec(z['15 j TTC']), H.tauxFmt(z.TVA ? e.tva_livr : e.tva_livr)]; }));
-      section(doc, 'Frais de livraison - vrac');
-      para(doc, 'Livraison offerte jusqu\'à ' + H.dec(e.franchise_km, 0) + ' km. Au-delà : ' + H.dec(e.prix_km_ht) + ' EUR HT (' + H.dec(e.prix_km_ttc) + ' EUR TTC) par kilomètre supplémentaire, calculé sur la distance routière réelle.');
-      pied(doc, H.CONFIG.SOCIETE + ' · ' + H.CONFIG.TELEPHONE + ' · Document indicatif à usage interne. TVA marchandise ' + H.tauxFmt(e.tva_march) + ', TVA livraison ' + H.tauxFmt(e.tva_livr) + ' - taux paramétrés dans l\'outil et à confirmer auprès du service comptable. Ne vaut pas offre contractuelle. Tarifs susceptibles de modification sans préavis.');
-      doc.save(nom('pdf')); APP.toast('PDF téléchargé.');
-    }));
-  };
+  /* Grille tarifaire : export PDF dans pdf-grille.js (modèle de la grille Energies, charte Hympyr Granulés). */
 
   APP.exporterPdfAnalyse = function (base, ref) {
     return attente('Préparation du rapport…', charger('jspdf').then(function () { return charger('autotable'); }).then(function () {
