@@ -91,12 +91,13 @@
       function stroke(c, w) { doc.setDrawColor.apply(doc, rgb(c)); doc.setLineWidth(w || .2); }
       function box(x, y, w, h, rr, c, line) { fill(c); if (line) { stroke(line[0], line[1]); doc.roundedRect(x, y, w, h, rr, rr, 'FD'); } else doc.roundedRect(x, y, w, h, rr, rr, 'F'); }
       /* Variation : pastille verte (hausse), rouge (baisse), grise (inchangé), centrée en (cx, y) */
-      function variation(cx, y, delta) {
+      function variation(cx, y, delta, largeur) {
         if (delta === null || isNaN(delta)) return;
         delta = H.r2(delta);
         var up = delta > 0, down = delta < 0, coul = up ? K.hausse : down ? K.baisse : K.neutre;
         var lib = up ? '+' + euro(delta) : down ? '−' + euro(-delta) : 'Inchangé';
-        font('semibold', 6.2, K.blanc);
+        var ts = 6.2; font('semibold', ts, K.blanc);
+        while (largeur && doc.getTextWidth(lib) + 8 > largeur && ts > 4.4) { ts -= .2; font('semibold', ts, K.blanc); }
         var w = doc.getTextWidth(lib) + 8, h = 4.4, x = cx - w / 2;
         box(x, y, w, h, 2.2, coul); fill(K.blanc);
         var ax = x + 3, ay = y + h / 2;
@@ -117,14 +118,21 @@
         if (t2) { font('normal', 6.2, K.gris); doc.text(txt(t2), x + 4, y + h / 2 + 3.9); }
       }
       /* Cellule de prix : TTC mis en valeur, HT lisible dessous, ligne d'aide et variation éventuelles */
+      /* Texte centré qui tient dans sa largeur : la taille baisse jusqu'à `min` (pas de débord, quel que soit le nombre de colonnes) */
+      function centre(t, cx, y, style, taille, couleur, largeur, min) {
+        var s = taille; font(style, s, couleur);
+        while (doc.getTextWidth(t) > largeur && s > (min || 4.5)) { s -= .2; font(style, s, couleur); }
+        doc.text(t, cx, y, { align: 'center' });
+      }
+      /* Cellule de prix : TTC mis en valeur, HT lisible dessous, ligne d'aide et variation éventuelles */
       function prix(x, y, w, h, ttc, ht, aide, delta, grand) {
         box(x, y, w, h, 2.6, teinte(K.matiere, .55));
         fill(K.accent); doc.roundedRect(x + 1.3, y + 2.2, 1.1, h - 4.4, .55, .55, 'F');   // filet Orange granulé
-        var cx = x + w / 2 + .8, top = y + (grand ? 7.6 : 6.4);
-        font('bold', grand ? 13.6 : 10.4, K.deep); doc.text(euro(ttc), cx, top, { align: 'center' });
-        font('bold', grand ? 7.8 : 6.6, K.graphite); doc.text('HT ' + euro(ht), cx, top + (grand ? 4.4 : 3.7), { align: 'center' });
-        if (aide) { font('normal', grand ? 6.4 : 5.8, K.gris); doc.text(txt(aide), cx, top + (grand ? 8.4 : 7.2), { align: 'center' }); }
-        if (delta !== undefined && delta !== null) variation(cx, y + h - 6, delta);
+        var cx = x + w / 2 + 1.2, lu = w - 5.4, top = y + (grand ? 7.6 : 6.4);   // largeur utile : à droite du filet
+        centre(euro(ttc), cx, top, 'bold', grand ? 13.6 : 10.4, K.deep, lu);
+        centre('HT ' + euro(ht), cx, top + (grand ? 4.4 : 3.7), 'bold', grand ? 7.8 : 6.6, K.graphite, lu);
+        if (aide) centre(txt(aide), cx, top + (grand ? 8.4 : 7.2), 'normal', grand ? 6.4 : 5.8, K.gris, lu);
+        if (delta !== undefined && delta !== null) variation(cx, y + h - 6, delta, lu);
       }
 
       var tm = Number(e.tva_march), tl = Number(e.tva_livr);
@@ -196,8 +204,8 @@
       zones.forEach(function (z, i) {
         var x = zx + zl + gap + i * (zcw + gap);
         box(x, y, zcw, prodH, 2.6, K.action);
-        font('bold', 8, K.blanc); doc.text(txt(z.Zone), x + zcw / 2, y + 5.4, { align: 'center' });
-        font('normal', 6.2, K.matiere); doc.text(txt(z.Distance).replace('≤', 'jusqu\'à').replace(/^>\s*/, 'plus de '), x + zcw / 2, y + prodH - 2.4, { align: 'center' });
+        centre(txt(z.Zone), x + zcw / 2, y + 5.4, 'bold', 8, K.blanc, zcw - 3);
+        centre(txt(z.Distance).replace('≤', 'jusqu\'à').replace(/^>\s*/, 'plus de '), x + zcw / 2, y + prodH - 2.4, 'normal', 6.2, K.matiere, zcw - 3);
       });
       y += prodH + gap;
 
@@ -228,10 +236,14 @@
       y += 8.5 + gap;
       var palH = 8;
       font('semibold', 6.6, K.gris); doc.text('QUANTITÉ LIVRÉE', M + 2, y + palH - 2.4, { charSpace: .35 });
+      // colonnes étroites (nombreux paliers) : « 10 t » pour tous les paliers, jamais un mélange
+      font('bold', 8.6, K.blanc);
+      var court = paliers.some(function (t) { return doc.getTextWidth(H.dec(t, 0) + ' tonnes') > vcw - 3; });
       paliers.forEach(function (t, i) {
         var x = vx0 + i * (vcw + gap);
         box(x, y, vcw, palH, 2.6, K.action);
-        font('bold', 8.6, K.blanc); doc.text(H.dec(t, 0) + ' tonne' + (t > 1 ? 's' : ''), x + vcw / 2, y + 5.3, { align: 'center' });
+        var lt = court ? H.dec(t, 0) + ' t' : H.dec(t, 0) + ' tonne' + (t > 1 ? 's' : '');
+        centre(lt, x + vcw / 2, y + 5.3, 'bold', 8.6, K.blanc, vcw - 3);
       });
       y += palH + gap;
       var vh = prec ? 22 : 17;
