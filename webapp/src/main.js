@@ -124,6 +124,10 @@
       '<section><h3 class="etiquette">Réinitialisation</h3><div class="actions" style="margin-top:var(--s3)"><button class="btn btn--danger btn--s" type="button" data-reset>' + icon('trash') + 'Revenir aux valeurs par défaut</button></div></section>' +
       '<p class="aide">' + esc(window.HYM_NOM_OUTIL ? HYM_NOM_OUTIL() : 'Cockpit granulés') + ' ' + VERSION + ' · ' + esc(H.CONFIG.SOCIETE) + ' · ' + esc(H.CONFIG.TELEPHONE) + '</p></div>', { classe: 'dlg-tiroir' });
     var el = f.el;
+    if (!S.admin) {   // import d'une sauvegarde et réinitialisation remplacent la grille : réservés aux administrateurs du cockpit
+      var rs = $('[data-reset]', el); if (rs) rs.closest('section').hidden = true;
+      var ij = $('label[for="p-imp-json"]', el); if (ij) { ij.hidden = true; ij.insertAdjacentHTML('afterend', '<span class="aide">Import réservé aux administrateurs du cockpit.</span>'); }
+    }
     $('[data-fermer]', el).onclick = f.fermer;
     var m = $('[data-mdp]', el); if (m) m.onclick = function () { f.fermer(); nouveauMotDePasse(); };
     var d = $('[data-deco]', el); if (d) d.onclick = APP.verrouiller;

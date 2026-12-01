@@ -62,7 +62,21 @@
         H.grilleTableau(e.palettes, e.vrac, e.tva_march).map(function (r) { return '<tr><td>' + esc(r.Conditionnement) + '</td><td>' + esc(r.Produit) + '</td><td class="n">' + esc(r['Palier (T)']) + '</td><td>' + esc(r['Unité']) + '</td><td class="n num">' + esc(H.eur(r['Prix HT'])) + '</td><td class="n">' + esc(r.TVA) + '</td><td class="n num">' + esc(H.eur(r['Prix TTC'])) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
       '</div>' +
       '<div class="barre-modif verre" id="g-barre" role="region" aria-label="Modifications non appliquées"><span>' + icon('info').replace('<svg', '<svg style="width:calc(var(--k)*18);height:calc(var(--k)*18);vertical-align:middle;margin-right:var(--s2)"') + 'Modifications non appliquées</span><div class="actions"><button class="btn btn--main" type="button" data-act="appliquer">' + icon('check') + 'Appliquer les modifications</button><button class="btn btn--ghost" type="button" data-act="annuler">Annuler</button></div></div>';
-    lier(p); APP.glisse($('#g-base')); majApercu(); majControle(); majBarre();
+    lier(p); APP.glisse($('#g-base')); majApercu(); majControle(); majBarre(); verrouiller(p);
+  }
+  /* Compte « membre » : grille en lecture seule. Le serveur refuse de toute façon une grille modifiée par un non-administrateur ;
+     ici on évite seulement de laisser saisir des changements qui seraient refusés. Le chargement de l'historique reste ouvert. */
+  function verrouiller(p) {
+    if (S.admin) return;
+    var ed = $('#g-edit', p), sec = ed && ed.closest('section');
+    if (sec) {
+      $$('input, select, textarea, button', sec).forEach(function (el) { el.disabled = true; });
+      sec.classList.add('verrouille');
+      ed.insertAdjacentHTML('afterend', '<div class="msg" style="margin-top:var(--s3)">' + icon('info') + '<div><b>Grille en lecture seule.</b> Seuls les administrateurs du cockpit peuvent modifier la grille tarifaire. Pour obtenir ce droit, demandez le rôle « admin » sur le cockpit granulés à un administrateur du portail.</div></div>');
+    }
+    var cg = $('#g-c-grille', p), ch = $('#g-c-histo', p);
+    if (cg) { cg.checked = false; cg.disabled = true; cg.closest('label').classList.add('verrouille'); }
+    if (ch) ch.checked = true;
   }
 
   function lignesPal() {
@@ -169,6 +183,7 @@
   }
 
   function appliquer() {
+    if (!S.admin) { APP.toast('Seuls les administrateurs du cockpit peuvent modifier la grille tarifaire.', 'err'); return; }
     var e = etatBrouillon(), tm = tauxM(), tl = tauxL();
     if (!Object.keys(e.palettes).length || !Object.keys(e.vrac).length || !e.zones.length) { APP.toast('Chaque tableau doit contenir au moins une ligne valide.', 'err'); return; }
     if (dr.palettes.filter(function (r) { return String(r.nom).trim(); }).length !== Object.keys(e.palettes).length) { APP.toast('Deux produits ont le même nom : renommez-en un.', 'err'); return; }
@@ -199,6 +214,7 @@
     retour.innerHTML = '<div class="msg"><span class="chargement" aria-hidden="true"></span><div>Lecture du classeur…</div></div>';
     APP.lireClasseur(f).then(function (feuilles) {
       var html = [], patch = {}, resume = [];
+      if (gr && !S.admin) { gr = false; html.push('<div class="msg msg--warn">' + icon('alert') + '<div>Grille non chargée : seuls les administrateurs du cockpit peuvent la modifier.</div></div>'); }
       if (gr) {
         var r = H.lireGrilleClasseur(feuilles, S.etat.tva_march, S.etat.tva_livr);
         if (!r.grille) r.messages.forEach(function (m) { html.push('<div class="msg msg--err">' + icon('alert') + '<div>' + esc(m) + '</div></div>'); });

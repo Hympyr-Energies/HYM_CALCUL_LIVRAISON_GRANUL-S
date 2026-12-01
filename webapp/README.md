@@ -33,11 +33,13 @@ Mêmes fonctionnalités, mêmes règles de calcul (vérifiées par des tests de 
 ## Activer la base commune
 
 1. Appliquer la migration SQL et déployer la fonction `supabase/functions/granules-state`, créer les membres (instructions dans `supabase/README.md`).
-2. Reconstruire la page avec l'adresse de la fonction :
-   ```bash
-   python3 build.py --sync-url https://VOTRE-PROJET.supabase.co/functions/v1/granules-state
-   ```
-   (ou éditer `window.HYM_CONFIG = { "SYNC_URL": "…" }` en tête de `index.html`).
+2. `python3 build.py` branche la page sur la base commune de production (adresse de la fonction par défaut depuis le 01/12/2026).
+   Pour un essai hors ligne, sans base : `python3 build.py --sync-url '' --out index.local.html` (ne jamais publier ce fichier).
+
+## Droits sur la grille tarifaire
+
+Rôles de l'outil `cockpit_granules` dans le portail (Administration > Collaborateurs) : `membre` (simulateur, données concurrentielles, analyse, exports) et `admin` (en plus, modification de la grille tarifaire : saisie, import d'un classeur ou d'une sauvegarde, réinitialisation).
+La protection est côté serveur : la fonction Edge lit le rôle (`granules_role`) et la base refuse (HTTP 403) tout enregistrement d'un non-administrateur dont la grille diffère de celle en base (`granules_enregistrer_controle`, migration `20261201_granules_admin_grille.sql`). L'écran se contente de griser l'édition.
 
 ## Développement
 
@@ -52,7 +54,7 @@ supabase/          fonction Edge (passerelle sécurisée vers la table granules_
 ```
 
 ```bash
-python3 build.py                                   # génère index.html
+python3 build.py                                   # génère index.html (branché sur la base commune)
 node tests/parite.test.js                          # 38 groupes de tests : arrondis, TVA, zones, vrac, historique, analyses, import, classeur…
 ```
 

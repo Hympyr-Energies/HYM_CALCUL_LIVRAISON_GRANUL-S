@@ -30,7 +30,9 @@ for _ in range(120):
         x, y, rnd.uniform(10, 20), rnd.uniform(4, 7), rnd.uniform(0, 180), x, y, rnd.choice(['#CB7A28', '#98612A', '#DDA771', '#6B4220']), rnd.uniform(.08, .26)))
 fond = '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + ''.join(pel) + '</svg>'
 
-sync = ''
+# Par défaut : la base commune de production. Sans elle, la page publiée passe en mode local (données propres à chaque
+# appareil, aucun contrôle serveur des droits) : c'est arrivé le 30/11/2026, d'où ce défaut. Essai hors ligne : --sync-url ''
+sync = 'https://cmvkijtlkzfwnzipgstc.supabase.co/functions/v1/granules-state'
 if '--sync-url' in sys.argv:
     sync = sys.argv[sys.argv.index('--sync-url') + 1]
 def option(nom, defaut):

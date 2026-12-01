@@ -327,3 +327,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
 .lien:hover{color:var(--brun)}
 .porte-charge{display:grid;justify-items:center;gap:var(--s3);padding:var(--s5) 0;color:var(--gris)}
 .porte-charge .chargement{width:calc(var(--k)*28);height:calc(var(--k)*28);border-color:rgba(61,36,8,.2);border-top-color:var(--action)}
+
+/* compte membre : grille en lecture seule */
+.verrouille .tbl-wrap, .verrouille .rang, .verrouille .rang3, label.verrouille { opacity: .55; }
+.verrouille .saisie:disabled, .verrouille .btn:disabled, .verrouille .icone-btn:disabled { cursor: not-allowed; }
