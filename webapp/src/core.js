@@ -104,6 +104,9 @@
     etat: null, revision: 0, mode: CFG.SYNC_URL ? 'cloud' : 'local',
     statut: 'ok',          // ok | modifie | enregistrement | erreur | conflit
     message: '', vide: false, derniere: null,
+    // Rôle sur l'outil (portail) : seuls les administrateurs modifient la grille tarifaire. La base le vérifie aussi à chaque
+    // enregistrement (fonction Edge + granules_enregistrer_controle) : ce drapeau ne sert qu'à l'affichage.
+    role: null, admin: !CFG.SYNC_URL,
     abonner: function (f) { ecouteurs.push(f); },
     notifier: function () { ecouteurs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); },
     init: function () {
@@ -141,6 +144,7 @@
       S.statut = 'enregistrement'; S.notifier();
       return nuage('load').then(function (r) {
         if (r.payload) { S.etat = H.decoderEtat(r.payload); S.vide = false; } else { S.vide = true; }
+        S.role = r.role || null; S.admin = r.role === undefined ? true : r.role === 'admin';   // fonction Edge antérieure au contrôle : pas de rôle transmis
         S.revision = r.revision; S.statut = 'ok'; S.message = ''; S.derniere = Date.now(); S.auteur = r.updated_by_email || ''; S.majBase = r.updated_at || null; S.persisterLocal(); S.notifier(); return true;
       }, function (e) { S.statut = 'erreur'; S.message = e.message; S.notifier(); throw e; });
     }
@@ -152,7 +156,7 @@
     var st = e && e.status;
     if (st === 409) err.code = 'conflit';
     else if (st === 401) err.code = 'auth';
-    else if (st === 403) err.code = 'membre';
+    else if (st === 403) err.code = corps && corps.code === 'grille' ? 'grille' : 'membre';
     else if (st === 400) err.code = 'requete';
     else if (st) { err.code = 'base'; if (!corps || !corps.message) err.message = 'Échec du service (HTTP ' + st + ').'; }
     else err.code = 'reseau';

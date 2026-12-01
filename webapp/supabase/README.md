@@ -10,6 +10,11 @@ La connexion se fait au portail Hympyr (session supabase-js commune). La page ap
 
 > **Pourquoi une fonction plutôt que des appels directs depuis la page ?** `granules_state` et `granules_membres` n'ont aucun droit pour les rôles `anon` et `authenticated` (RLS active, aucune règle) : seule la fonction, avec la clé serveur, les lit et les écrit. La clé publishable présente dans la page (la même que le portail) ne donne donc accès à aucune donnée du cockpit.
 
+## Grille réservée aux administrateurs (01/12/2026)
+
+1. Exécuter `migrations/20261201_granules_admin_grille.sql` (portail : script 21) **avant** de redéployer la fonction : elle ajoute le rôle `admin` à l'outil, `granules_role` et `granules_enregistrer_controle`, et donne le rôle admin à quentin.d@hympyr.fr.
+2. Redéployer la fonction (commande ci-dessous). Les autres membres gardent le rôle `membre` ; les administrateurs se nomment dans le portail.
+
 ## Mise en place (une seule fois)
 
 1. **Migration SQL** : exécuter `migrations/20261117_granules_membres.sql` (SQL Editor, ou `supabase db push`). Elle crée la table des membres et la fonction d'enregistrement avec auteur ; elle ne modifie ni les autres tables ni `granules_save_state` (toujours utilisée par l'outil Streamlit).
@@ -45,8 +50,8 @@ L'e-mail du compte et celui de `granules_membres` doivent être identiques (la t
 | `{ action: "refresh", refresh_token }` | `200` comme ci-dessus · `401` |
 | `{ action: "recover", email }` | `200` dans tous les cas (ne révèle pas si le compte existe) |
 | `{ action: "password", password }` | `200 { ok: true }` · `400` (moins de 10 caractères) |
-| `{ action: "load" }` | `200 { payload, revision, updated_at, updated_by_email }` |
-| `{ action: "save", payload, expected_revision }` | `200 { revision }` · `409 { code: "conflit" }` |
+| `{ action: "load" }` | `200 { payload, revision, updated_at, updated_by_email, role }` (`role` : `admin` ou `membre`) |
+| `{ action: "save", payload, expected_revision }` | `200 { revision }` · `409 { code: "conflit" }` · `403 { code: "grille" }` (grille modifiée par un compte qui n'est pas admin de l'outil) |
 
 ## Tester sans Supabase
 

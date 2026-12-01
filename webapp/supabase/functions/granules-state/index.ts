@@ -12,8 +12,10 @@
 //   { action: "refresh", refresh_token }             -> 200 { access_token, refresh_token, expires_in, email, nom } | 401
 //   { action: "recover", email }                     -> 200 (toujours : ne révèle pas si le compte existe)
 //   { action: "password", password }                 -> 200 { ok: true }      (change le mot de passe du membre connecté)
-//   { action: "load" }                               -> 200 { payload, revision, updated_at, updated_by_email }
-//   { action: "save", payload, expected_revision }   -> 200 { revision } | 409 { code: "conflit" }
+//   { action: "load" }                               -> 200 { payload, revision, updated_at, updated_by_email, role }
+//   { action: "save", payload, expected_revision }   -> 200 { revision } | 409 { code: "conflit" } | 403 { code: "grille" }
+//   Rôle (portail, outil cockpit_granules) : « admin » modifie la grille ; « membre » enregistre tout le reste (historique de prix),
+//   la grille envoyée doit alors être identique à celle de la base (contrôle dans granules_enregistrer_controle).
 //   refus d'accès -> 401 (identifiants ou jeton) / 403 (compte non membre) ; requête invalide -> 400 ; base injoignable -> 502.
 
 // Origines autorisées : celle des outils Hympyr (GitHub Pages de l'organisation Hympyr-Energies), plus celles de la variable
@@ -62,8 +64,19 @@ async function membre(email: string | undefined): Promise<{ email: string; nom: 
   return Array.isArray(l) && l.length === 1 ? l[0] : null;
 }
 
-/** Valide le jeton auprès de Supabase Auth puis l'appartenance. -> membre ou Response d'erreur. */
-async function authentifier(req: Request): Promise<{ email: string; nom: string } | Response> {
+/** Rôle du compte sur l'outil dans le portail (« admin » ou « membre »), null s'il n'y en a pas. */
+async function role(userId: string | undefined): Promise<string | null> {
+  if (!userId) return null;
+  const r = await rest("/rpc/granules_role", { method: "POST", body: JSON.stringify({ p_user: userId }) });
+  if (!r.ok) throw new Error("role");
+  const v = await r.json();
+  return typeof v === "string" ? v : null;
+}
+
+type Membre = { email: string; nom: string; role: string };
+
+/** Valide le jeton auprès de Supabase Auth, l'appartenance, puis le rôle. -> membre ou Response d'erreur. */
+async function authentifier(req: Request): Promise<Membre | Response> {
   const jeton = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
   if (!jeton) return reponse({ code: "auth", message: "Connexion requise." }, 401);
   const r = await auth("/user", { method: "GET" }, jeton);
@@ -72,7 +85,8 @@ async function authentifier(req: Request): Promise<{ email: string; nom: string 
   if (!u?.email || !u?.email_confirmed_at && !u?.confirmed_at) return reponse({ code: "auth", message: "Compte non confirmé." }, 401);
   const m = await membre(u.email);
   if (!m) return reponse({ code: "membre", message: "Ce compte n'est pas autorisé à utiliser le cockpit." }, 403);
-  return m;
+  // Membre actif sans accès au portail (compte historique) : simple membre, jamais administrateur.
+  return { ...m, role: (await role(u.id)) === "admin" ? "admin" : "membre" };
 }
 
 const session = (s: any, m: { email: string; nom: string }) => ({ access_token: s.access_token, refresh_token: s.refresh_token, expires_in: s.expires_in, email: m.email, nom: m.nom });
@@ -136,11 +150,13 @@ async function traiter(req: Request): Promise<Response> {
       if (!r.ok) return reponse({ code: "base", message: "Lecture impossible (HTTP " + r.status + ")." }, 502);
       const lignes = await r.json();
       if (!Array.isArray(lignes) || lignes.length !== 1) return reponse({ code: "base", message: "La ligne cockpit est absente : appliquez la migration Supabase." }, 502);
-      return reponse(lignes[0]);
+      return reponse({ ...lignes[0], role: m.role });
     }
     if (c.action === "save") {
       if (!payloadValide(c.payload) || !Number.isInteger(c.expected_revision) || c.expected_revision < 0) return reponse({ code: "requete", message: "Document ou révision invalide." }, 400);
-      const r = await rest("/rpc/granules_enregistrer", { method: "POST", body: JSON.stringify({ p_payload: c.payload, p_expected_revision: c.expected_revision, p_auteur: m.email }) });
+      // La base refuse (403) toute modification de la grille par un compte qui n'est pas administrateur de l'outil.
+      const r = await rest("/rpc/granules_enregistrer_controle", { method: "POST", body: JSON.stringify({ p_payload: c.payload, p_expected_revision: c.expected_revision, p_auteur: m.email, p_admin: m.role === "admin" }) });
+      if (r.status === 403) return reponse({ code: "grille", message: "Seuls les administrateurs du cockpit peuvent modifier la grille tarifaire. Rechargez la base pour retrouver la grille en vigueur." }, 403);
       if (r.status === 409) return reponse({ code: "conflit", message: "Une autre session a enregistré des modifications." }, 409);
       if (!r.ok) return reponse({ code: "base", message: "Écriture impossible (HTTP " + r.status + ")." }, 502);
       const revision = await r.json();
