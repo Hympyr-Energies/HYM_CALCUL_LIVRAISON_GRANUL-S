@@ -25,6 +25,8 @@
     VRAC_PRIX_KM_TTC_DEFAUT: 1.40,
     PALETTES_TTC_DEFAUT: { 'Piveteau': 452.87, 'Granulés de nos régions': 431.24 },
     VRAC_TTC_DEFAUT: { 2: 437, 3: 420, 4: 415, 5: 409, 6: 404, 7: 404, 8: 399, 9: 399 },
+    SACS_PALETTE: 72,                // palette de 72 sacs de 15 kg : base du prix au sac
+    KG_SAC: 15,
     SEUIL_ALERTE_KM: 80,
     ARRONDI_KM: 'entier',            // 'entier' | 'superieur' | 'aucun'
     COEF_VOL_OISEAU: 1.30
@@ -684,6 +686,12 @@
 
   /* ================================================================== simulateur : calcul du devis */
   /** entrée : { mode:'Palettes'|'Vrac', quantites:{nom:n}, delai:'72h'|'15j', tonnage, kmRetenu|null, etat } -> devis. */
+  /** Prix au sac d'une palette { ht, ttc } : chaque prix palette divisé par le nombre de sacs (HT et TTC arrondis séparément,
+      à partir de la paire figée de la grille : pas de reconversion par la TVA, donc aucune dérive). */
+  function prixSac(p) {
+    var n = CONFIG.SACS_PALETTE;
+    return { ht: r2(Number(p.ht) / n), ttc: r2(Number(p.ttc) / n) };
+  }
   function calculerDevis(e) {
     var s = e.etat, lignes = [], produitHt = 0, produitTtc = 0, fraisHt = null, fraisTtc = null, detail = '', tonnes = 0;
     if (e.mode === 'Palettes') {
@@ -693,7 +701,7 @@
         if (q > 0) {
           var ht = q * s.palettes[nom].ht, ttc = q * s.palettes[nom].ttc;
           produitHt += ht; produitTtc += ttc; nb += q;
-          lignes.push({ libelle: q + ' × Palette ' + nom, ht: ht, ttc: ttc });
+          lignes.push({ libelle: q + ' × Palette ' + nom, ht: ht, ttc: ttc, sac: prixSac(s.palettes[nom]) });
         }
       });
       tonnes = nb;                                   // 1 palette ≈ 1 tonne
@@ -738,7 +746,7 @@
 
   function recapitulatif(devis, ctx) {
     var l = ['Devis granulés — ' + ctx.dateFr, 'Livraison : ' + ctx.destination, 'Distance : ' + kmFmt(ctx.km) + ' (' + ctx.trajet + ')', ''];
-    devis.lignes.forEach(function (x) { l.push('- ' + x.libelle + ' : ' + eur(x.ttc) + ' TTC (' + eur(x.ht) + ' HT)'); });
+    devis.lignes.forEach(function (x) { l.push('- ' + x.libelle + ' : ' + eur(x.ttc) + ' TTC (' + eur(x.ht) + ' HT)' + (x.sac ? ', soit ' + eur(x.sac.ttc) + ' TTC (' + eur(x.sac.ht) + ' HT) le sac' : '')); });
     l.push('- Frais de livraison (' + devis.detailFrais + ') : ' + eur(devis.fraisTtc) + ' TTC (' + eur(devis.fraisHt) + ' HT)', '');
     l.push('TOTAL HT   : ' + eur(devis.totalHt), 'TVA        : ' + eur(devis.tva), 'TOTAL TTC  : ' + eur(devis.totalTtc));
     return l.join('\n');
@@ -753,6 +761,6 @@
     matriceDernierPrix: matriceDernierPrix, positionnement: positionnement, volatilite: volatilite, evolutionPeriode: evolutionPeriode, degressivite: degressivite, coherenceBases: coherenceBases,
     grilleTableau: grilleTableau, libellesZones: libellesZones, borneDepuisLibelle: borneDepuisLibelle, extrairePalettes: extrairePalettes, extraireVrac: extraireVrac, extraireZones: extraireZones, pairOuOrig: pairOuOrig, controleZones: controleZones,
     lireGrilleClasseur: lireGrilleClasseur, lireHistoriqueClasseur: lireHistoriqueClasseur, zonesParDefaut: zonesParDefaut, etatParDefaut: etatParDefaut,
-    encoderEtat: encoderEtat, decoderEtat: decoderEtat, calculerDevis: calculerDevis, distanceRetenue: distanceRetenue, recapitulatif: recapitulatif
+    encoderEtat: encoderEtat, decoderEtat: decoderEtat, calculerDevis: calculerDevis, prixSac: prixSac, distanceRetenue: distanceRetenue, recapitulatif: recapitulatif
   };
 });

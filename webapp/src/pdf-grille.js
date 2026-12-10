@@ -19,7 +19,7 @@
   var K = { deep: '#3D2408', action: '#98612A', accent: '#CB7A28', matiere: '#EEE2D0', graphite: '#1D2226', gris: '#5B636A', filet: '#DEDCD5', craie: '#F5F4F0', blanc: '#FFFFFF',
     hausse: '#1E9E5A', baisse: '#D93B3B', neutre: '#8A9096' };
   var W = 297, Hp = 210, M = 12;
-  var SACS = 72, KG_SAC = 15;   // palette de 72 sacs de 15 kg
+  var SACS = H.CONFIG.SACS_PALETTE, KG_SAC = H.CONFIG.KG_SAC;   // palette de 72 sacs de 15 kg
 
   var cache = {};
   function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
@@ -216,7 +216,12 @@
       marques.forEach(function (k, i) {
         var p = e.palettes[k], x = x0 + i * (pcw + gap);
         var d = prec && prec.palettes[k] !== undefined ? Number(p.ttc) - prec.palettes[k] : null;
-        prix(x, y, pcw, bloc, p.ttc, p.ht, 'soit ' + euro(H.r2(p.ttc / SACS)) + ' TTC le sac', d, true);
+        var sac = H.prixSac(p);   // même calcul que le simulateur et la grille web
+        prix(x, y, pcw, bloc, p.ttc, p.ht, null, d, true);
+        // prix au sac, HT et TTC, lisible sous le prix palette (au-dessus de la pastille de variation)
+        var lu = pcw - 3.8, cx = x + 2.8 + lu / 2;
+        centre('LE SAC DE ' + KG_SAC + ' KG', cx, y + 15.6, 'semibold', 5.6, K.action, lu);
+        centre(euro(sac.ttc) + ' TTC  ·  ' + euro(sac.ht) + ' HT', cx, y + 19, 'bold', 7.4, K.deep, lu);
       });
       [['72 h', '72 h TTC', '72 h HT', 'Livraison express'], ['15 j', '15 j TTC', '15 j HT', 'Livraison standard']].forEach(function (d, j) {
         var yy = y + j * (lh2 + gap);
