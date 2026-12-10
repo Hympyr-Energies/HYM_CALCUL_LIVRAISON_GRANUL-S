@@ -175,7 +175,9 @@
       var noms = Object.keys(e.palettes);
       pal.innerHTML = '<div style="margin-top:var(--s5)">' + noms.map(function (n) {
         var q = ui.q[n] || 0;
-        return '<div class="produit-ligne"><div><b>' + esc(n) + '</b><small>' + esc(H.eur(e.palettes[n].ttc)) + ' TTC · ' + esc(H.eur(e.palettes[n].ht)) + ' HT la palette</small></div>' +
+        var sac = H.prixSac(e.palettes[n]);
+        return '<div class="produit-ligne"><div><b>' + esc(n) + '</b><small>' + esc(H.eur(e.palettes[n].ttc)) + ' TTC · ' + esc(H.eur(e.palettes[n].ht)) + ' HT la palette</small>' +
+          '<small class="sac">soit <b>' + esc(H.eur(sac.ttc)) + ' TTC</b> · ' + esc(H.eur(sac.ht)) + ' HT le sac de ' + H.CONFIG.KG_SAC + ' kg</small></div>' +
           '<div class="pas" role="group" aria-label="Palettes ' + esc(n) + '"><button type="button" data-pas="-1" data-nom="' + esc(n) + '" aria-label="Retirer une palette" ' + (q <= 0 ? 'disabled' : '') + '>' + icon('minus') + '</button><output aria-live="polite">' + q + '</output><button type="button" data-pas="1" data-nom="' + esc(n) + '" aria-label="Ajouter une palette" ' + (q >= 20 ? 'disabled' : '') + '>' + icon('plus') + '</button></div></div>';
       }).join('') + '</div>' +
       '<div class="champ" style="margin-top:var(--s5)"><span class="lbl">Délai de livraison</span><div class="seg seg--plein" id="s-delai" role="group" aria-label="Délai de livraison"><button type="button" data-delai="72h" aria-pressed="' + (ui.delai === '72h') + '">Sous 72 h<br><small>prioritaire</small></button><button type="button" data-delai="15j" aria-pressed="' + (ui.delai === '15j') + '">Sous 15 jours<br><small>tournée optimisée</small></button></div></div>';
@@ -219,7 +221,7 @@
     $('#s-recap').textContent = recap; z._recap = recap;
     var tot = $('#s-total'); APP.compter(tot, dv.totalTtc, H.eur); z._tot = dv.totalTtc;
   }
-  function ligneHtml(l) { return '<div class="ligne"><div class="k">' + esc(l.libelle) + '</div><div class="v num">' + esc(H.eur(l.ttc)) + '<small>' + esc(H.eur(l.ht)) + ' HT</small></div></div>'; }
+  function ligneHtml(l) { return '<div class="ligne"><div class="k">' + esc(l.libelle) + (l.sac ? '<small>soit ' + esc(H.eur(l.sac.ttc)) + ' TTC · ' + esc(H.eur(l.sac.ht)) + ' HT le sac</small>' : '') + '</div><div class="v num">' + esc(H.eur(l.ttc)) + '<small>' + esc(H.eur(l.ht)) + ' HT</small></div></div>'; }
 
   function copier() {
     var z = $('#s-devis'), t = z._recap || '';

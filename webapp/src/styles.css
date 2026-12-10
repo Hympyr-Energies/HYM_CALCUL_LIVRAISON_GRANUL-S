@@ -137,6 +137,8 @@ select.saisie option{background:#23180E;color:var(--craie)}
 .produit-ligne+.produit-ligne{margin-top:var(--s3)}
 .produit-ligne b{font-weight:600;display:block}
 .produit-ligne small{color:rgba(238,226,208,.7);font-size:var(--small)}
+.produit-ligne small.sac{display:block;margin-top:calc(var(--k)*2)}
+.produit-ligne small.sac b{display:inline;font-weight:600;color:var(--orange-hi)}
 
 /* ---------- messages ---------- */
 .msg{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4) var(--s4);border-radius:var(--r-lg);font-size:var(--small);line-height:1.55;background:rgba(255,255,255,.06);border:var(--hair) solid rgba(245,244,240,.16);min-width:0}
@@ -189,6 +191,8 @@ select.saisie option{background:#23180E;color:var(--craie)}
 .tbl tbody tr:hover td{background:rgba(255,255,255,.04)}
 .tbl td .saisie{height:calc(var(--k)*38);min-width:calc(var(--k)*90);padding:0 var(--s3);font-size:var(--small)}
 .tbl td.calc{color:rgba(238,226,208,.8)}
+.tbl td.sac{white-space:nowrap;line-height:1.25}
+.tbl td.sac small{display:block;font-size:var(--micro);color:rgba(238,226,208,.6)}
 .tbl-scroll{max-height:calc(var(--k)*420);overflow:auto}
 .heat{border-radius:var(--r-md);padding:var(--s1) var(--s3);display:inline-block;min-width:calc(var(--k)*72);text-align:right;font-weight:600}
 .alerte-ligne td{background:rgba(163,58,42,.2)}

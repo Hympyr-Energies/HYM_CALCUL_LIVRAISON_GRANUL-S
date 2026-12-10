@@ -180,6 +180,8 @@ select.saisie option{background:#23180E;color:var(--craie)}
 .produit-ligne+.produit-ligne{margin-top:var(--s3)}
 .produit-ligne b{font-weight:600;display:block}
 .produit-ligne small{color:rgba(238,226,208,.7);font-size:var(--small)}
+.produit-ligne small.sac{display:block;margin-top:calc(var(--k)*2)}
+.produit-ligne small.sac b{display:inline;font-weight:600;color:var(--orange-hi)}
 
 /* ---------- messages ---------- */
 .msg{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4) var(--s4);border-radius:var(--r-lg);font-size:var(--small);line-height:1.55;background:rgba(255,255,255,.06);border:var(--hair) solid rgba(245,244,240,.16);min-width:0}
@@ -232,6 +234,8 @@ select.saisie option{background:#23180E;color:var(--craie)}
 .tbl tbody tr:hover td{background:rgba(255,255,255,.04)}
 .tbl td .saisie{height:calc(var(--k)*38);min-width:calc(var(--k)*90);padding:0 var(--s3);font-size:var(--small)}
 .tbl td.calc{color:rgba(238,226,208,.8)}
+.tbl td.sac{white-space:nowrap;line-height:1.25}
+.tbl td.sac small{display:block;font-size:var(--micro);color:rgba(238,226,208,.6)}
 .tbl-scroll{max-height:calc(var(--k)*420);overflow:auto}
 .heat{border-radius:var(--r-md);padding:var(--s1) var(--s3);display:inline-block;min-width:calc(var(--k)*72);text-align:right;font-weight:600}
 .alerte-ligne td{background:rgba(163,58,42,.2)}
@@ -467,6 +471,8 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
     VRAC_PRIX_KM_TTC_DEFAUT: 1.40,
     PALETTES_TTC_DEFAUT: { 'Piveteau': 452.87, 'Granulés de nos régions': 431.24 },
     VRAC_TTC_DEFAUT: { 2: 437, 3: 420, 4: 415, 5: 409, 6: 404, 7: 404, 8: 399, 9: 399 },
+    SACS_PALETTE: 72,                // palette de 72 sacs de 15 kg : base du prix au sac
+    KG_SAC: 15,
     SEUIL_ALERTE_KM: 80,
     ARRONDI_KM: 'entier',            // 'entier' | 'superieur' | 'aucun'
     COEF_VOL_OISEAU: 1.30
@@ -1126,6 +1132,12 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
 
   /* ================================================================== simulateur : calcul du devis */
   /** entrée : { mode:'Palettes'|'Vrac', quantites:{nom:n}, delai:'72h'|'15j', tonnage, kmRetenu|null, etat } -> devis. */
+  /** Prix au sac d'une palette { ht, ttc } : chaque prix palette divisé par le nombre de sacs (HT et TTC arrondis séparément,
+      à partir de la paire figée de la grille : pas de reconversion par la TVA, donc aucune dérive). */
+  function prixSac(p) {
+    var n = CONFIG.SACS_PALETTE;
+    return { ht: r2(Number(p.ht) / n), ttc: r2(Number(p.ttc) / n) };
+  }
   function calculerDevis(e) {
     var s = e.etat, lignes = [], produitHt = 0, produitTtc = 0, fraisHt = null, fraisTtc = null, detail = '', tonnes = 0;
     if (e.mode === 'Palettes') {
@@ -1135,7 +1147,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
         if (q > 0) {
           var ht = q * s.palettes[nom].ht, ttc = q * s.palettes[nom].ttc;
           produitHt += ht; produitTtc += ttc; nb += q;
-          lignes.push({ libelle: q + ' × Palette ' + nom, ht: ht, ttc: ttc });
+          lignes.push({ libelle: q + ' × Palette ' + nom, ht: ht, ttc: ttc, sac: prixSac(s.palettes[nom]) });
         }
       });
       tonnes = nb;                                   // 1 palette ≈ 1 tonne
@@ -1180,7 +1192,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
 
   function recapitulatif(devis, ctx) {
     var l = ['Devis granulés — ' + ctx.dateFr, 'Livraison : ' + ctx.destination, 'Distance : ' + kmFmt(ctx.km) + ' (' + ctx.trajet + ')', ''];
-    devis.lignes.forEach(function (x) { l.push('- ' + x.libelle + ' : ' + eur(x.ttc) + ' TTC (' + eur(x.ht) + ' HT)'); });
+    devis.lignes.forEach(function (x) { l.push('- ' + x.libelle + ' : ' + eur(x.ttc) + ' TTC (' + eur(x.ht) + ' HT)' + (x.sac ? ', soit ' + eur(x.sac.ttc) + ' TTC (' + eur(x.sac.ht) + ' HT) le sac' : '')); });
     l.push('- Frais de livraison (' + devis.detailFrais + ') : ' + eur(devis.fraisTtc) + ' TTC (' + eur(devis.fraisHt) + ' HT)', '');
     l.push('TOTAL HT   : ' + eur(devis.totalHt), 'TVA        : ' + eur(devis.tva), 'TOTAL TTC  : ' + eur(devis.totalTtc));
     return l.join('\n');
@@ -1195,7 +1207,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
     matriceDernierPrix: matriceDernierPrix, positionnement: positionnement, volatilite: volatilite, evolutionPeriode: evolutionPeriode, degressivite: degressivite, coherenceBases: coherenceBases,
     grilleTableau: grilleTableau, libellesZones: libellesZones, borneDepuisLibelle: borneDepuisLibelle, extrairePalettes: extrairePalettes, extraireVrac: extraireVrac, extraireZones: extraireZones, pairOuOrig: pairOuOrig, controleZones: controleZones,
     lireGrilleClasseur: lireGrilleClasseur, lireHistoriqueClasseur: lireHistoriqueClasseur, zonesParDefaut: zonesParDefaut, etatParDefaut: etatParDefaut,
-    encoderEtat: encoderEtat, decoderEtat: decoderEtat, calculerDevis: calculerDevis, distanceRetenue: distanceRetenue, recapitulatif: recapitulatif
+    encoderEtat: encoderEtat, decoderEtat: decoderEtat, calculerDevis: calculerDevis, prixSac: prixSac, distanceRetenue: distanceRetenue, recapitulatif: recapitulatif
   };
 });
 
@@ -1721,7 +1733,9 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       var noms = Object.keys(e.palettes);
       pal.innerHTML = '<div style="margin-top:var(--s5)">' + noms.map(function (n) {
         var q = ui.q[n] || 0;
-        return '<div class="produit-ligne"><div><b>' + esc(n) + '</b><small>' + esc(H.eur(e.palettes[n].ttc)) + ' TTC · ' + esc(H.eur(e.palettes[n].ht)) + ' HT la palette</small></div>' +
+        var sac = H.prixSac(e.palettes[n]);
+        return '<div class="produit-ligne"><div><b>' + esc(n) + '</b><small>' + esc(H.eur(e.palettes[n].ttc)) + ' TTC · ' + esc(H.eur(e.palettes[n].ht)) + ' HT la palette</small>' +
+          '<small class="sac">soit <b>' + esc(H.eur(sac.ttc)) + ' TTC</b> · ' + esc(H.eur(sac.ht)) + ' HT le sac de ' + H.CONFIG.KG_SAC + ' kg</small></div>' +
           '<div class="pas" role="group" aria-label="Palettes ' + esc(n) + '"><button type="button" data-pas="-1" data-nom="' + esc(n) + '" aria-label="Retirer une palette" ' + (q <= 0 ? 'disabled' : '') + '>' + icon('minus') + '</button><output aria-live="polite">' + q + '</output><button type="button" data-pas="1" data-nom="' + esc(n) + '" aria-label="Ajouter une palette" ' + (q >= 20 ? 'disabled' : '') + '>' + icon('plus') + '</button></div></div>';
       }).join('') + '</div>' +
       '<div class="champ" style="margin-top:var(--s5)"><span class="lbl">Délai de livraison</span><div class="seg seg--plein" id="s-delai" role="group" aria-label="Délai de livraison"><button type="button" data-delai="72h" aria-pressed="' + (ui.delai === '72h') + '">Sous 72 h<br><small>prioritaire</small></button><button type="button" data-delai="15j" aria-pressed="' + (ui.delai === '15j') + '">Sous 15 jours<br><small>tournée optimisée</small></button></div></div>';
@@ -1765,7 +1779,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
     $('#s-recap').textContent = recap; z._recap = recap;
     var tot = $('#s-total'); APP.compter(tot, dv.totalTtc, H.eur); z._tot = dv.totalTtc;
   }
-  function ligneHtml(l) { return '<div class="ligne"><div class="k">' + esc(l.libelle) + '</div><div class="v num">' + esc(H.eur(l.ttc)) + '<small>' + esc(H.eur(l.ht)) + ' HT</small></div></div>'; }
+  function ligneHtml(l) { return '<div class="ligne"><div class="k">' + esc(l.libelle) + (l.sac ? '<small>soit ' + esc(H.eur(l.sac.ttc)) + ' TTC · ' + esc(H.eur(l.sac.ht)) + ' HT le sac</small>' : '') + '</div><div class="v num">' + esc(H.eur(l.ttc)) + '<small>' + esc(H.eur(l.ht)) + ' HT</small></div></div>'; }
 
   function copier() {
     var z = $('#s-devis'), t = z._recap || '';
@@ -1827,7 +1841,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
         '<div class="champ" style="margin-top:var(--s5)"><span class="lbl">Base de saisie des montants</span><div class="seg" id="g-base" role="group" aria-label="Base de saisie"><button type="button" data-base="TTC" aria-pressed="' + (dr.base === 'TTC') + '">TTC</button><button type="button" data-base="HT" aria-pressed="' + (dr.base === 'HT') + '">HT</button></div>' +
         '<p class="aide">Saisissez uniquement la colonne <b>' + dr.base + '</b>. La conversion vers ' + autre() + ' s\'affiche en direct et se fige à la validation : aucun aller-retour de conversion, donc aucune dérive d\'arrondi.</p></div>' +
         '<hr class="sep"><div class="rang" style="align-items:start">' +
-          '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Palettes · € ' + dr.base + ' / palette</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produit</th><th class="n">Prix ' + dr.base + '</th><th class="n">Prix ' + autre() + '</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-pal">' + lignesPal() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="pal">' + icon('plus') + 'Ajouter un produit</button></div></div>' +
+          '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Palettes · € ' + dr.base + ' / palette</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produit</th><th class="n">Prix ' + dr.base + '</th><th class="n">Prix ' + autre() + '</th><th class="n">Le sac (' + H.CONFIG.SACS_PALETTE + ')</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-pal">' + lignesPal() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="pal">' + icon('plus') + 'Ajouter un produit</button></div></div>' +
           '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Vrac · € ' + dr.base + ' / tonne par palier</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th class="n">Palier (T)</th><th class="n">Prix ' + dr.base + ' / T</th><th class="n">Prix ' + autre() + ' / T</th><th class="n">Total TTC</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-vrac">' + lignesVrac() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="vrac">' + icon('plus') + 'Ajouter un palier</button></div></div>' +
         '</div>' +
         '<hr class="sep"><h3 class="etiquette" style="margin-bottom:var(--s3)">Frais de livraison des palettes · € ' + dr.base + ', bornes continues en km</h3>' +
@@ -1838,8 +1852,8 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
         '<p class="aide" id="g-pkm-aide" style="margin-top:var(--s3)"></p>' +
       '</section>' +
 
-      '<section class="carte verre" aria-labelledby="g-apercu"><h2 id="g-apercu">' + icon('fichier') + 'Aperçu de la grille validée</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Conditionnement</th><th>Produit</th><th class="n">Palier (T)</th><th>Unité</th><th class="n">Prix HT</th><th class="n">TVA</th><th class="n">Prix TTC</th></tr></thead><tbody>' +
-        H.grilleTableau(e.palettes, e.vrac, e.tva_march).map(function (r) { return '<tr><td>' + esc(r.Conditionnement) + '</td><td>' + esc(r.Produit) + '</td><td class="n">' + esc(r['Palier (T)']) + '</td><td>' + esc(r['Unité']) + '</td><td class="n num">' + esc(H.eur(r['Prix HT'])) + '</td><td class="n">' + esc(r.TVA) + '</td><td class="n num">' + esc(H.eur(r['Prix TTC'])) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
+      '<section class="carte verre" aria-labelledby="g-apercu"><h2 id="g-apercu">' + icon('fichier') + 'Aperçu de la grille validée</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Conditionnement</th><th>Produit</th><th class="n">Palier (T)</th><th>Unité</th><th class="n">Prix HT</th><th class="n">TVA</th><th class="n">Prix TTC</th><th class="n">Sac HT</th><th class="n">Sac TTC</th></tr></thead><tbody>' +
+        H.grilleTableau(e.palettes, e.vrac, e.tva_march).map(function (r) { return '<tr><td>' + esc(r.Conditionnement) + '</td><td>' + esc(r.Produit) + '</td><td class="n">' + esc(r['Palier (T)']) + '</td><td>' + esc(r['Unité']) + '</td><td class="n num">' + esc(H.eur(r['Prix HT'])) + '</td><td class="n">' + esc(r.TVA) + '</td><td class="n num">' + esc(H.eur(r['Prix TTC'])) + '</td>' + (function () { if (r.Conditionnement !== 'Palette') return '<td class="n">—</td><td class="n">—</td>'; var sac = H.prixSac({ ht: r['Prix HT'], ttc: r['Prix TTC'] }); return '<td class="n num">' + esc(H.eur(sac.ht)) + '</td><td class="n num">' + esc(H.eur(sac.ttc)) + '</td>'; })() + '</tr>'; }).join('') + '</tbody></table></div></section>' +
       '</div>' +
       '<div class="barre-modif verre" id="g-barre" role="region" aria-label="Modifications non appliquées"><span>' + icon('info').replace('<svg', '<svg style="width:calc(var(--k)*18);height:calc(var(--k)*18);vertical-align:middle;margin-right:var(--s2)"') + 'Modifications non appliquées</span><div class="actions"><button class="btn btn--main" type="button" data-act="appliquer">' + icon('check') + 'Appliquer les modifications</button><button class="btn btn--ghost" type="button" data-act="annuler">Annuler</button></div></div>';
     lier(p); APP.glisse($('#g-base')); majApercu(); majControle(); majBarre(); verrouiller(p);
@@ -1862,7 +1876,13 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
   function lignesPal() {
     var t = tauxM();
     return dr.palettes.map(function (r, i) { var pp = H.pairePrix(r.prix, t, dr.base);
-      return '<tr><td><input class="saisie" style="min-width:calc(var(--k)*180)" data-t="pal" data-i="' + i + '" data-c="nom" value="' + esc(r.nom) + '" aria-label="Nom du produit" placeholder="Nom du produit"></td><td class="n">' + input('pal', i, 'prix', r.prix, { label: 'Prix ' + dr.base }) + '</td><td class="n calc num" data-calc="pal-' + i + '">' + esc(H.eur(dr.base === 'TTC' ? pp.ht : pp.ttc)) + '</td><td><button class="icone-btn danger" type="button" data-sup="pal" data-i="' + i + '" aria-label="Supprimer ce produit">' + icon('trash') + '</button></td></tr>'; }).join('');
+      return '<tr><td><input class="saisie" style="min-width:calc(var(--k)*180)" data-t="pal" data-i="' + i + '" data-c="nom" value="' + esc(r.nom) + '" aria-label="Nom du produit" placeholder="Nom du produit"></td><td class="n">' + input('pal', i, 'prix', r.prix, { label: 'Prix ' + dr.base }) + '</td><td class="n calc num" data-calc="pal-' + i + '">' + esc(H.eur(dr.base === 'TTC' ? pp.ht : pp.ttc)) + '</td><td class="n calc num sac" data-sac="pal-' + i + '">' + sacHtml(pp) + '</td><td><button class="icone-btn danger" type="button" data-sup="pal" data-i="' + i + '" aria-label="Supprimer ce produit">' + icon('trash') + '</button></td></tr>'; }).join('');
+  }
+  /* Prix au sac (HT et TTC) d'une paire palette : même calcul que le simulateur et le PDF */
+  function sacHtml(pp) {
+    if (isNaN(pp.ht) || isNaN(pp.ttc)) return '';
+    var sac = H.prixSac(pp);
+    return esc(H.eur(sac.ttc)) + ' TTC<small>' + esc(H.eur(sac.ht)) + ' HT</small>';
   }
   function lignesVrac() {
     var t = tauxM();
@@ -1880,7 +1900,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
   /* mise à jour ciblée (la saisie garde le focus) */
   function majCalculs() {
     var tm = tauxM(), tl = tauxL(), base = dr.base;
-    dr.palettes.forEach(function (r, i) { var c = $('[data-calc="pal-' + i + '"]'); if (c) { var pp = H.pairePrix(r.prix, tm, base); c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); } });
+    dr.palettes.forEach(function (r, i) { var c = $('[data-calc="pal-' + i + '"]'); if (c) { var pp = H.pairePrix(r.prix, tm, base); c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); } var sc = $('[data-sac="pal-' + i + '"]'); if (sc) sc.innerHTML = sacHtml(H.pairePrix(r.prix, tm, base)); });
     dr.vrac.forEach(function (r, i) { var pp = H.pairePrix(r.prix, tm, base), c = $('[data-calc="vrac-' + i + '"]'), t = $('[data-tot="vrac-' + i + '"]'); if (c) c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); if (t) t.textContent = H.eur(Number(r.palier) * pp.ttc); });
     var tri = dr.zones.map(function (z, i) { return { i: i, b: parseFloat(z.borne) }; }).sort(function (a, b) { return a.b - b.b; }), prec = {}, p = 0;
     tri.forEach(function (x) { prec[x.i] = p; p = isNaN(x.b) ? p : x.b; });
@@ -2589,7 +2609,7 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
   var K = { deep: '#3D2408', action: '#98612A', accent: '#CB7A28', matiere: '#EEE2D0', graphite: '#1D2226', gris: '#5B636A', filet: '#DEDCD5', craie: '#F5F4F0', blanc: '#FFFFFF',
     hausse: '#1E9E5A', baisse: '#D93B3B', neutre: '#8A9096' };
   var W = 297, Hp = 210, M = 12;
-  var SACS = 72, KG_SAC = 15;   // palette de 72 sacs de 15 kg
+  var SACS = H.CONFIG.SACS_PALETTE, KG_SAC = H.CONFIG.KG_SAC;   // palette de 72 sacs de 15 kg
 
   var cache = {};
   function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
@@ -2786,7 +2806,12 @@ body:not(.pret) .hd,body:not(.pret) .app,body:not(.pret) .basse{visibility:hidde
       marques.forEach(function (k, i) {
         var p = e.palettes[k], x = x0 + i * (pcw + gap);
         var d = prec && prec.palettes[k] !== undefined ? Number(p.ttc) - prec.palettes[k] : null;
-        prix(x, y, pcw, bloc, p.ttc, p.ht, 'soit ' + euro(H.r2(p.ttc / SACS)) + ' TTC le sac', d, true);
+        var sac = H.prixSac(p);   // même calcul que le simulateur et la grille web
+        prix(x, y, pcw, bloc, p.ttc, p.ht, null, d, true);
+        // prix au sac, HT et TTC, lisible sous le prix palette (au-dessus de la pastille de variation)
+        var lu = pcw - 3.8, cx = x + 2.8 + lu / 2;
+        centre('LE SAC DE ' + KG_SAC + ' KG', cx, y + 15.6, 'semibold', 5.6, K.action, lu);
+        centre(euro(sac.ttc) + ' TTC  ·  ' + euro(sac.ht) + ' HT', cx, y + 19, 'bold', 7.4, K.deep, lu);
       });
       [['72 h', '72 h TTC', '72 h HT', 'Livraison express'], ['15 j', '15 j TTC', '15 j HT', 'Livraison standard']].forEach(function (d, j) {
         var yy = y + j * (lh2 + gap);

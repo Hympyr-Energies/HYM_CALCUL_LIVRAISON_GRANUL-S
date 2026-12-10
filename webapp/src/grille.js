@@ -47,7 +47,7 @@
         '<div class="champ" style="margin-top:var(--s5)"><span class="lbl">Base de saisie des montants</span><div class="seg" id="g-base" role="group" aria-label="Base de saisie"><button type="button" data-base="TTC" aria-pressed="' + (dr.base === 'TTC') + '">TTC</button><button type="button" data-base="HT" aria-pressed="' + (dr.base === 'HT') + '">HT</button></div>' +
         '<p class="aide">Saisissez uniquement la colonne <b>' + dr.base + '</b>. La conversion vers ' + autre() + ' s\'affiche en direct et se fige à la validation : aucun aller-retour de conversion, donc aucune dérive d\'arrondi.</p></div>' +
         '<hr class="sep"><div class="rang" style="align-items:start">' +
-          '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Palettes · € ' + dr.base + ' / palette</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produit</th><th class="n">Prix ' + dr.base + '</th><th class="n">Prix ' + autre() + '</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-pal">' + lignesPal() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="pal">' + icon('plus') + 'Ajouter un produit</button></div></div>' +
+          '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Palettes · € ' + dr.base + ' / palette</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produit</th><th class="n">Prix ' + dr.base + '</th><th class="n">Prix ' + autre() + '</th><th class="n">Le sac (' + H.CONFIG.SACS_PALETTE + ')</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-pal">' + lignesPal() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="pal">' + icon('plus') + 'Ajouter un produit</button></div></div>' +
           '<div><h3 class="etiquette" style="margin-bottom:var(--s3)">Vrac · € ' + dr.base + ' / tonne par palier</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th class="n">Palier (T)</th><th class="n">Prix ' + dr.base + ' / T</th><th class="n">Prix ' + autre() + ' / T</th><th class="n">Total TTC</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="g-vrac">' + lignesVrac() + '</tbody></table></div><div style="margin-top:var(--s3)"><button class="btn btn--ghost btn--s" type="button" data-add="vrac">' + icon('plus') + 'Ajouter un palier</button></div></div>' +
         '</div>' +
         '<hr class="sep"><h3 class="etiquette" style="margin-bottom:var(--s3)">Frais de livraison des palettes · € ' + dr.base + ', bornes continues en km</h3>' +
@@ -58,8 +58,8 @@
         '<p class="aide" id="g-pkm-aide" style="margin-top:var(--s3)"></p>' +
       '</section>' +
 
-      '<section class="carte verre" aria-labelledby="g-apercu"><h2 id="g-apercu">' + icon('fichier') + 'Aperçu de la grille validée</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Conditionnement</th><th>Produit</th><th class="n">Palier (T)</th><th>Unité</th><th class="n">Prix HT</th><th class="n">TVA</th><th class="n">Prix TTC</th></tr></thead><tbody>' +
-        H.grilleTableau(e.palettes, e.vrac, e.tva_march).map(function (r) { return '<tr><td>' + esc(r.Conditionnement) + '</td><td>' + esc(r.Produit) + '</td><td class="n">' + esc(r['Palier (T)']) + '</td><td>' + esc(r['Unité']) + '</td><td class="n num">' + esc(H.eur(r['Prix HT'])) + '</td><td class="n">' + esc(r.TVA) + '</td><td class="n num">' + esc(H.eur(r['Prix TTC'])) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
+      '<section class="carte verre" aria-labelledby="g-apercu"><h2 id="g-apercu">' + icon('fichier') + 'Aperçu de la grille validée</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Conditionnement</th><th>Produit</th><th class="n">Palier (T)</th><th>Unité</th><th class="n">Prix HT</th><th class="n">TVA</th><th class="n">Prix TTC</th><th class="n">Sac HT</th><th class="n">Sac TTC</th></tr></thead><tbody>' +
+        H.grilleTableau(e.palettes, e.vrac, e.tva_march).map(function (r) { return '<tr><td>' + esc(r.Conditionnement) + '</td><td>' + esc(r.Produit) + '</td><td class="n">' + esc(r['Palier (T)']) + '</td><td>' + esc(r['Unité']) + '</td><td class="n num">' + esc(H.eur(r['Prix HT'])) + '</td><td class="n">' + esc(r.TVA) + '</td><td class="n num">' + esc(H.eur(r['Prix TTC'])) + '</td>' + (function () { if (r.Conditionnement !== 'Palette') return '<td class="n">—</td><td class="n">—</td>'; var sac = H.prixSac({ ht: r['Prix HT'], ttc: r['Prix TTC'] }); return '<td class="n num">' + esc(H.eur(sac.ht)) + '</td><td class="n num">' + esc(H.eur(sac.ttc)) + '</td>'; })() + '</tr>'; }).join('') + '</tbody></table></div></section>' +
       '</div>' +
       '<div class="barre-modif verre" id="g-barre" role="region" aria-label="Modifications non appliquées"><span>' + icon('info').replace('<svg', '<svg style="width:calc(var(--k)*18);height:calc(var(--k)*18);vertical-align:middle;margin-right:var(--s2)"') + 'Modifications non appliquées</span><div class="actions"><button class="btn btn--main" type="button" data-act="appliquer">' + icon('check') + 'Appliquer les modifications</button><button class="btn btn--ghost" type="button" data-act="annuler">Annuler</button></div></div>';
     lier(p); APP.glisse($('#g-base')); majApercu(); majControle(); majBarre(); verrouiller(p);
@@ -82,7 +82,13 @@
   function lignesPal() {
     var t = tauxM();
     return dr.palettes.map(function (r, i) { var pp = H.pairePrix(r.prix, t, dr.base);
-      return '<tr><td><input class="saisie" style="min-width:calc(var(--k)*180)" data-t="pal" data-i="' + i + '" data-c="nom" value="' + esc(r.nom) + '" aria-label="Nom du produit" placeholder="Nom du produit"></td><td class="n">' + input('pal', i, 'prix', r.prix, { label: 'Prix ' + dr.base }) + '</td><td class="n calc num" data-calc="pal-' + i + '">' + esc(H.eur(dr.base === 'TTC' ? pp.ht : pp.ttc)) + '</td><td><button class="icone-btn danger" type="button" data-sup="pal" data-i="' + i + '" aria-label="Supprimer ce produit">' + icon('trash') + '</button></td></tr>'; }).join('');
+      return '<tr><td><input class="saisie" style="min-width:calc(var(--k)*180)" data-t="pal" data-i="' + i + '" data-c="nom" value="' + esc(r.nom) + '" aria-label="Nom du produit" placeholder="Nom du produit"></td><td class="n">' + input('pal', i, 'prix', r.prix, { label: 'Prix ' + dr.base }) + '</td><td class="n calc num" data-calc="pal-' + i + '">' + esc(H.eur(dr.base === 'TTC' ? pp.ht : pp.ttc)) + '</td><td class="n calc num sac" data-sac="pal-' + i + '">' + sacHtml(pp) + '</td><td><button class="icone-btn danger" type="button" data-sup="pal" data-i="' + i + '" aria-label="Supprimer ce produit">' + icon('trash') + '</button></td></tr>'; }).join('');
+  }
+  /* Prix au sac (HT et TTC) d'une paire palette : même calcul que le simulateur et le PDF */
+  function sacHtml(pp) {
+    if (isNaN(pp.ht) || isNaN(pp.ttc)) return '';
+    var sac = H.prixSac(pp);
+    return esc(H.eur(sac.ttc)) + ' TTC<small>' + esc(H.eur(sac.ht)) + ' HT</small>';
   }
   function lignesVrac() {
     var t = tauxM();
@@ -100,7 +106,7 @@
   /* mise à jour ciblée (la saisie garde le focus) */
   function majCalculs() {
     var tm = tauxM(), tl = tauxL(), base = dr.base;
-    dr.palettes.forEach(function (r, i) { var c = $('[data-calc="pal-' + i + '"]'); if (c) { var pp = H.pairePrix(r.prix, tm, base); c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); } });
+    dr.palettes.forEach(function (r, i) { var c = $('[data-calc="pal-' + i + '"]'); if (c) { var pp = H.pairePrix(r.prix, tm, base); c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); } var sc = $('[data-sac="pal-' + i + '"]'); if (sc) sc.innerHTML = sacHtml(H.pairePrix(r.prix, tm, base)); });
     dr.vrac.forEach(function (r, i) { var pp = H.pairePrix(r.prix, tm, base), c = $('[data-calc="vrac-' + i + '"]'), t = $('[data-tot="vrac-' + i + '"]'); if (c) c.textContent = H.eur(base === 'TTC' ? pp.ht : pp.ttc); if (t) t.textContent = H.eur(Number(r.palier) * pp.ttc); });
     var tri = dr.zones.map(function (z, i) { return { i: i, b: parseFloat(z.borne) }; }).sort(function (a, b) { return a.b - b.b; }), prec = {}, p = 0;
     tri.forEach(function (x) { prec[x.i] = p; p = isNaN(x.b) ? p : x.b; });
